@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Punk_Stocks.Repositories
@@ -10,6 +11,18 @@ namespace Punk_Stocks.Repositories
             using (var db = new PunkStocksDBEntities())
             {
                 return db.PriceHistories.Max(p => (DateTime?)p.RecordedAt);
+            }
+        }
+
+        //history of the given stocks since a date, oldest first
+        public List<PriceHistory> GetSince(List<int> stockIds, DateTime from)
+        {
+            using (var db = new PunkStocksDBEntities())
+            {
+                return db.PriceHistories.AsNoTracking()
+                    .Where(p => stockIds.Contains(p.StockID) && p.RecordedAt >= from)
+                    .OrderBy(p => p.RecordedAt)
+                    .ToList();
             }
         }
 

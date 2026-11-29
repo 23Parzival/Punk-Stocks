@@ -314,6 +314,12 @@ Données simulées et argent virtuel seulement.</value>
   <data name="Dashboard_Recent" xml:space="preserve">
     <value>Transactions récentes</value>
   </data>
+  <data name="Dashboard_Daily" xml:space="preserve">
+    <value>Gain/perte du jour</value>
+  </data>
+  <data name="Dashboard_Performance" xml:space="preserve">
+    <value>Performance (dernières 24 heures)</value>
+  </data>
   <data name="Column_ID" xml:space="preserve">
     <value>ID</value>
   </data>

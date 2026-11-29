@@ -19,6 +19,18 @@ namespace Punk_Stocks.Repositories
             }
         }
 
+        //dividends after a date, newest first
+        public List<Dividend> GetSince(int userId, DateTime from)
+        {
+            using (var db = new PunkStocksDBEntities())
+            {
+                return db.Dividends.AsNoTracking()
+                    .Where(d => d.UserID == userId && d.PaidAt > from)
+                    .OrderByDescending(d => d.PaidAt)
+                    .ToList();
+            }
+        }
+
         //these take the caller's db so a payout is saved in one SaveChanges
         public bool AnyPaidAt(PunkStocksDBEntities db, DateTime paidAt)
         {
