@@ -11,8 +11,15 @@ namespace Punk_Stocks.Panels
 {
     public partial class HistoryPanel : UserControl, IContentPanel
     {
+        //0 is all types
+        private const int BuyType = 1;
+        private const int SellType = 2;
+        private const int DividendType = 3;
+
         private readonly TransactionRepository transactionRepository = new TransactionRepository();
         private readonly DividendRepository dividendRepository = new DividendRepository();
+
+        private List<HistoryRow> rows = new List<HistoryRow>();
 
         public HistoryPanel()
         {
@@ -24,6 +31,18 @@ namespace Punk_Stocks.Panels
         public void ApplyLanguage()
         {
             titleLabel.Text = LanguageManager.Get("Nav_History");
+            searchLabel.Text = LanguageManager.Get("Market_Search");
+            typeLabel.Text = LanguageManager.Get("History_Type");
+            fromLabel.Text = LanguageManager.Get("History_From");
+            toLabel.Text = LanguageManager.Get("History_To");
+
+            int selected = Math.Max(typeComboBox.SelectedIndex, 0);
+            typeComboBox.Items.Clear();
+            typeComboBox.Items.Add(LanguageManager.Get("History_AllTypes"));
+            typeComboBox.Items.Add(LanguageManager.Get("Market_Buy"));
+            typeComboBox.Items.Add(LanguageManager.Get("Market_Sell"));
+            typeComboBox.Items.Add(LanguageManager.Get("History_Dividend"));
+            typeComboBox.SelectedIndex = selected;
 
             dateColumn.HeaderText = LanguageManager.Get("Column_Date");
             typeColumn.HeaderText = LanguageManager.Get("Column_Type");
@@ -52,27 +71,64 @@ namespace Punk_Stocks.Panels
                 return;
             }
 
-            //trades and dividends in one list, newest first. dividends have no quantity or price, so those are left blank
-            var trades = transactions.Select(t => new
+            //trades and dividends in one list, newest first
+            var trades = transactions.Select(t => new HistoryRow
             {
+                Kind = t.TransactionType == (int)TransactionType.Buy ? BuyType : SellType,
                 ExecutedAt = t.ExecutedAt,
                 Type = LanguageManager.Get(t.TransactionType == (int)TransactionType.Buy ? "Market_Buy" : "Market_Sell"),
                 Symbol = t.Stock.Symbol,
-                Quantity = (int?)t.Quantity,
-                PricePerShare = (decimal?)t.PricePerShare,
+                Quantity = t.Quantity,
+                PricePerShare = t.PricePerShare,
                 Total = t.PricePerShare * t.Quantity
             });
-            var payouts = dividends.Select(d => new
+            var payouts = dividends.Select(d => new HistoryRow
             {
+                Kind = DividendType,
                 ExecutedAt = d.PaidAt,
                 Type = LanguageManager.Get("History_Dividend"),
                 Symbol = d.Stock.Symbol,
-                Quantity = (int?)null,
-                PricePerShare = (decimal?)null,
                 Total = d.Amount
             });
 
-            historyGrid.DataSource = trades.Concat(payouts).OrderByDescending(r => r.ExecutedAt).ToList();
+            rows = trades.Concat(payouts).OrderByDescending(r => r.ExecutedAt).ToList();
+            ApplyFilters();
+        }
+
+        //shows only the rows that match the search
+        private void ApplyFilters()
+        {
+            string search = searchTextBox.Text.Trim();
+            int type = typeComboBox.SelectedIndex;
+
+            IEnumerable<HistoryRow> shown = rows;
+            if (search != "")
+                shown = shown.Where(r => r.Symbol.IndexOf(search, StringComparison.OrdinalIgnoreCase) >= 0);
+            if (type > 0)
+                shown = shown.Where(r => r.Kind == type);
+
+            if (fromDateTimePicker.Checked)
+                shown = shown.Where(r => r.ExecutedAt >= fromDateTimePicker.Value.Date);
+            if (toDateTimePicker.Checked)
+                shown = shown.Where(r => r.ExecutedAt < toDateTimePicker.Value.Date.AddDays(1));
+
+            historyGrid.DataSource = shown.ToList();
+        }
+
+        private void filter_Changed(object sender, EventArgs e)
+        {
+            ApplyFilters();
+        }
+
+        private class HistoryRow
+        {
+            public int Kind { get; set; }
+            public DateTime ExecutedAt { get; set; }
+            public string Type { get; set; }
+            public string Symbol { get; set; }
+            public int? Quantity { get; set; }
+            public decimal? PricePerShare { get; set; }
+            public decimal Total { get; set; }
         }
     }
 }

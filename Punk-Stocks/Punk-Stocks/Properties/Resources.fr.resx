@@ -371,6 +371,18 @@ Données simulées et argent virtuel seulement.</value>
   <data name="History_Dividend" xml:space="preserve">
     <value>Dividende</value>
   </data>
+  <data name="History_Type" xml:space="preserve">
+    <value>Type :</value>
+  </data>
+  <data name="History_AllTypes" xml:space="preserve">
+    <value>Tous les types</value>
+  </data>
+  <data name="History_From" xml:space="preserve">
+    <value>Du :</value>
+  </data>
+  <data name="History_To" xml:space="preserve">
+    <value>Au :</value>
+  </data>
   <data name="Common_OK" xml:space="preserve">
     <value>OK</value>
   </data>
@@ -382,6 +394,12 @@ Données simulées et argent virtuel seulement.</value>
   </data>
   <data name="Market_AlertAdded" xml:space="preserve">
     <value>Alerte ajoutée pour {0}. Vous pouvez la voir sur la page Liste de suivi.</value>
+  </data>
+  <data name="Market_ConfirmBuy" xml:space="preserve">
+    <value>Acheter {0} actions de {1} à {2} chacune, pour environ {3} ?</value>
+  </data>
+  <data name="Market_ConfirmSell" xml:space="preserve">
+    <value>Vendre {0} actions de {1} à {2} chacune, pour environ {3} ?</value>
   </data>
   <data name="Watchlist_Alerts" xml:space="preserve">
     <value>Alertes de prix</value>
@@ -400,6 +418,27 @@ Données simulées et argent virtuel seulement.</value>
   </data>
   <data name="Alert_Title" xml:space="preserve">
     <value>Alerte de prix</value>
+  </data>
+  <data name="Event_Title" xml:space="preserve">
+    <value>Nouvelles du marché</value>
+  </data>
+  <data name="Event_Good1" xml:space="preserve">
+    <value>{0} dépasse les attentes de bénéfices</value>
+  </data>
+  <data name="Event_Good2" xml:space="preserve">
+    <value>{0} signe un important nouveau contrat</value>
+  </data>
+  <data name="Event_Good3" xml:space="preserve">
+    <value>{0} obtient l'approbation de son nouveau produit</value>
+  </data>
+  <data name="Event_Bad1" xml:space="preserve">
+    <value>{0} n'atteint pas les attentes de bénéfices</value>
+  </data>
+  <data name="Event_Bad2" xml:space="preserve">
+    <value>{0} rappelle un de ses produits</value>
+  </data>
+  <data name="Event_Bad3" xml:space="preserve">
+    <value>{0} fait l'objet d'une enquête des autorités</value>
   </data>
   <data name="Alert_Prompt" xml:space="preserve">
     <value>M'avertir quand {0} passe :</value>

@@ -216,6 +216,7 @@
     <Compile Include="Services\AuthService.cs" />
     <Compile Include="Services\DividendService.cs" />
     <Compile Include="Services\LanguageManager.cs" />
+    <Compile Include="Services\MarketEventService.cs" />
     <Compile Include="Services\SessionManager.cs" />
     <Compile Include="Services\PortfolioService.cs" />
     <Compile Include="Services\PriceSimulator.cs" />

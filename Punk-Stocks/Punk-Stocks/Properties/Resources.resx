@@ -371,6 +371,18 @@ Simulated data and virtual money only.</value>
   <data name="History_Dividend" xml:space="preserve">
     <value>Dividend</value>
   </data>
+  <data name="History_Type" xml:space="preserve">
+    <value>Type:</value>
+  </data>
+  <data name="History_AllTypes" xml:space="preserve">
+    <value>All types</value>
+  </data>
+  <data name="History_From" xml:space="preserve">
+    <value>From:</value>
+  </data>
+  <data name="History_To" xml:space="preserve">
+    <value>To:</value>
+  </data>
   <data name="Common_OK" xml:space="preserve">
     <value>OK</value>
   </data>
@@ -382,6 +394,12 @@ Simulated data and virtual money only.</value>
   </data>
   <data name="Market_AlertAdded" xml:space="preserve">
     <value>Alert added for {0}. You can see it on the Watchlist page.</value>
+  </data>
+  <data name="Market_ConfirmBuy" xml:space="preserve">
+    <value>Buy {0} shares of {1} at {2} each, for about {3}?</value>
+  </data>
+  <data name="Market_ConfirmSell" xml:space="preserve">
+    <value>Sell {0} shares of {1} at {2} each, for about {3}?</value>
   </data>
   <data name="Watchlist_Alerts" xml:space="preserve">
     <value>Price alerts</value>
@@ -400,6 +418,27 @@ Simulated data and virtual money only.</value>
   </data>
   <data name="Alert_Title" xml:space="preserve">
     <value>Price alert</value>
+  </data>
+  <data name="Event_Title" xml:space="preserve">
+    <value>Market news</value>
+  </data>
+  <data name="Event_Good1" xml:space="preserve">
+    <value>{0} beats earnings expectations</value>
+  </data>
+  <data name="Event_Good2" xml:space="preserve">
+    <value>{0} signs a major new contract</value>
+  </data>
+  <data name="Event_Good3" xml:space="preserve">
+    <value>{0} gets approval for its new product</value>
+  </data>
+  <data name="Event_Bad1" xml:space="preserve">
+    <value>{0} misses earnings expectations</value>
+  </data>
+  <data name="Event_Bad2" xml:space="preserve">
+    <value>{0} recalls one of its products</value>
+  </data>
+  <data name="Event_Bad3" xml:space="preserve">
+    <value>{0} is under investigation by regulators</value>
   </data>
   <data name="Alert_Prompt" xml:space="preserve">
     <value>Alert me when {0} goes:</value>

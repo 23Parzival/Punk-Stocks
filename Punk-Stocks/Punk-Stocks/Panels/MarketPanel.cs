@@ -206,6 +206,11 @@ namespace Punk_Stocks.Panels
             int quantity = (int)quantityNumericUpDown.Value;
             string title = LanguageManager.Get(type == TransactionType.Buy ? "Market_Buy" : "Market_Sell");
 
+            string confirm = LanguageManager.Format(type == TransactionType.Buy ? "Market_ConfirmBuy" : "Market_ConfirmSell",
+                quantity, stock.Symbol, stock.CurrentPrice.ToString("C2"), (stock.CurrentPrice * quantity).ToString("C2"));
+            if (MessageBox.Show(confirm, title, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
             //stop double clicks while the trade is saving
             buyButton.Enabled = false;
             sellButton.Enabled = false;

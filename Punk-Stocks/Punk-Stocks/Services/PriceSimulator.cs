@@ -35,14 +35,14 @@ namespace Punk_Stocks.Services
         private DateTime lastHistory = DateTime.MinValue;
         private DateTime lastCleanup = DateTime.MinValue;
         private DateTime lastDividendCheck = DateTime.MinValue;
+        private DateTime lastEventCheck = DateTime.MinValue;
 
         //replays the ticks missed while the app was closed (up to MaxCatchUp)
-        //returns true if dividends were paid
-        public bool CatchUp()
+        public SimulationResult CatchUp()
         {
             DateTime now = DateTime.Now;
             DateTime? lastRecorded = historyRepository.GetLastRecorded();
-            bool dividendsPaid = false;
+            var result = new SimulationResult();
 
             if (lastRecorded.HasValue)
             {
@@ -50,21 +50,21 @@ namespace Punk_Stocks.Services
                 long tickCount = (now - start).Ticks / TickInterval.Ticks;
 
                 if (tickCount > 0)
-                    Simulate(start, tickCount, CatchUpHistoryInterval);
+                    result.Events = Simulate(start, now, tickCount, CatchUpHistoryInterval);
 
                 //dividends that came due while the app was closed
-                dividendsPaid = dividendService.PayDue(start, now);
+                result.DividendsPaid = dividendService.PayDue(start, now);
             }
 
             lastHistory = now;
             lastDividendCheck = now;
+            lastEventCheck = now;
             Cleanup(now);
-            return dividendsPaid;
+            return result;
         }
 
         //runs every TickInterval while the app is open
-        //returns true if dividends were paid
-        public bool Tick()
+        public SimulationResult Tick()
         {
             DateTime now = DateTime.Now;
             bool recordHistory = now - lastHistory >= HistoryInterval;
@@ -73,9 +73,22 @@ namespace Punk_Stocks.Services
             var prices = new Dictionary<int, decimal>();
             var history = new List<PriceHistory>();
 
+            if (lastEventCheck == DateTime.MinValue)
+                lastEventCheck = now;
+
+            List<MarketEvent> events = MarketEventService.Between(lastEventCheck, now, stocks.Count);
+            lastEventCheck = now;
+
+            if (events.Count > 0)
+                recordHistory = true;
+
             foreach (Stock stock in stocks)
             {
-                decimal price = ToPrice(Step((double)stock.CurrentPrice, (double)stock.Volatility));
+                double next = Step((double)stock.CurrentPrice, (double)stock.Volatility);
+                foreach (MarketEvent marketEvent in events.Where(e => stocks[e.StockIndex] == stock))
+                    next = ApplyEvent(marketEvent, stock, next);
+
+                decimal price = ToPrice(next);
                 prices[stock.StockID] = price;
 
                 if (recordHistory)
@@ -94,14 +107,18 @@ namespace Punk_Stocks.Services
             if (lastDividendCheck == DateTime.MinValue)
                 lastDividendCheck = now;
 
-            bool dividendsPaid = dividendService.PayDue(lastDividendCheck, now);
+            var result = new SimulationResult { Events = events };
+            result.DividendsPaid = dividendService.PayDue(lastDividendCheck, now);
             lastDividendCheck = now;
-            return dividendsPaid;
+            return result;
         }
 
-        private void Simulate(DateTime start, long tickCount, TimeSpan historyInterval)
+        //returns the market events that happened between start and end
+        private List<MarketEvent> Simulate(DateTime start, DateTime end, long tickCount, TimeSpan historyInterval)
         {
             List<Stock> stocks = stockRepository.GetAll();
+            List<MarketEvent> events = MarketEventService.Between(start, end, stocks.Count);
+            int nextEvent = 0;
 
             //kept as double between ticks so small moves are not lost to rounding
             Dictionary<int, double> prices = stocks.ToDictionary(s => s.StockID, s => (double)s.CurrentPrice);
@@ -115,6 +132,13 @@ namespace Punk_Stocks.Services
                 foreach (Stock stock in stocks)
                     prices[stock.StockID] = Math.Max((double)MinPrice, Step(prices[stock.StockID], (double)stock.Volatility));
 
+                while (nextEvent < events.Count && (events[nextEvent].Time <= time || i == tickCount))
+                {
+                    MarketEvent marketEvent = events[nextEvent++];
+                    Stock stock = stocks[marketEvent.StockIndex];
+                    prices[stock.StockID] = ApplyEvent(marketEvent, stock, prices[stock.StockID]);
+                }
+
                 //a history point every historyInterval, and always one at the end
                 if (time >= nextHistory || i == tickCount)
                 {
@@ -126,6 +150,15 @@ namespace Punk_Stocks.Services
             }
 
             stockRepository.SavePrices(prices.ToDictionary(p => p.Key, p => ToPrice(p.Value)), history);
+            return events;
+        }
+
+        //moves the price by the event's change and remembers which stock it hit
+        private static double ApplyEvent(MarketEvent marketEvent, Stock stock, double price)
+        {
+            marketEvent.Symbol = stock.Symbol;
+            marketEvent.CompanyName = stock.CompanyName;
+            return Math.Max((double)MinPrice, price * (1.0 + marketEvent.Change));
         }
 
         private void Cleanup(DateTime now)
@@ -154,5 +187,11 @@ namespace Punk_Stocks.Services
         {
             return Math.Max(MinPrice, Math.Round((decimal)price, 2));
         }
+    }
+
+    internal class SimulationResult
+    {
+        public bool DividendsPaid { get; set; }
+        public List<MarketEvent> Events { get; set; } = new List<MarketEvent>();
     }
 }

@@ -136,10 +136,12 @@ namespace Punk_Stocks.Forms
         {
             simulating = true;
             List<Alert> triggered = null;
+            List<MarketEvent> events = null;
             try
             {
-                bool dividendsPaid = await Task.Run(() => priceSimulator.CatchUp());
-                if (dividendsPaid)
+                SimulationResult result = await Task.Run(() => priceSimulator.CatchUp());
+                events = result.Events;
+                if (result.DividendsPaid)
                     await ReloadCash();
                 triggered = await CheckAlerts();
                 RefreshActivePanel();
@@ -155,6 +157,7 @@ namespace Punk_Stocks.Forms
 
             priceTimer.Interval = (int)PriceSimulator.TickInterval.TotalMilliseconds;
             priceTimer.Start();
+            ShowMarketEvents(events);
             ShowTriggeredAlerts(triggered);
         }
 
@@ -165,10 +168,12 @@ namespace Punk_Stocks.Forms
 
             simulating = true;
             List<Alert> triggered = null;
+            List<MarketEvent> events = null;
             try
             {
-                bool dividendsPaid = await Task.Run(() => priceSimulator.Tick());
-                if (dividendsPaid)
+                SimulationResult result = await Task.Run(() => priceSimulator.Tick());
+                events = result.Events;
+                if (result.DividendsPaid)
                     await ReloadCash();
                 triggered = await CheckAlerts();
                 RefreshActivePanel();
@@ -183,7 +188,18 @@ namespace Punk_Stocks.Forms
             }
 
             //shown after simulating is false, so prices keep moving while the message is open
+            ShowMarketEvents(events);
             ShowTriggeredAlerts(triggered);
+        }
+
+        //one message with every news headline
+        private void ShowMarketEvents(List<MarketEvent> events)
+        {
+            if (events == null || events.Count == 0)
+                return;
+
+            string message = string.Join("\n", events.Select(MarketEventService.Describe));
+            MessageBox.Show(message, LanguageManager.Get("Event_Title"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private async Task<List<Alert>> CheckAlerts()
