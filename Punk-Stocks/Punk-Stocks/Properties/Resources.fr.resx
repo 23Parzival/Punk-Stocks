@@ -539,6 +539,27 @@ Données simulées et argent virtuel seulement.</value>
   <data name="Column_Unrealized" xml:space="preserve">
     <value>Non réalisé</value>
   </data>
+  <data name="Reports_Monthly" xml:space="preserve">
+    <value>Sommaire mensuel</value>
+  </data>
+  <data name="Column_Month" xml:space="preserve">
+    <value>Mois</value>
+  </data>
+  <data name="Column_Trades" xml:space="preserve">
+    <value>Transactions</value>
+  </data>
+  <data name="Column_Bought" xml:space="preserve">
+    <value>Achats</value>
+  </data>
+  <data name="Column_Sold" xml:space="preserve">
+    <value>Ventes</value>
+  </data>
+  <data name="Column_Dividends" xml:space="preserve">
+    <value>Dividendes</value>
+  </data>
+  <data name="Column_NetCash" xml:space="preserve">
+    <value>Flux de trésorerie net</value>
+  </data>
   <data name="Glossary_Search" xml:space="preserve">
     <value>Rechercher</value>
   </data>

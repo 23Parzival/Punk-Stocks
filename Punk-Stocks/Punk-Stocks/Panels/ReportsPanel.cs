@@ -14,6 +14,7 @@ namespace Punk_Stocks.Panels
         private const int PortfolioReport = 0;
         private const int SectorsReport = 1;
         private const int ProfitLossReport = 2;
+        private const int MonthlyReport = 3;
 
         //column property name -> resource key for its header
         private static readonly Dictionary<string, string> Headers = new Dictionary<string, string>
@@ -29,11 +30,18 @@ namespace Punk_Stocks.Panels
             { "Profit", "Column_Profit" },
             { "Realized", "Column_Realized" },
             { "Unrealized", "Column_Unrealized" },
-            { "Weight", "Column_Weight" }
+            { "Weight", "Column_Weight" },
+            { "Month", "Column_Month" },
+            { "Trades", "Column_Trades" },
+            { "Bought", "Column_Bought" },
+            { "Sold", "Column_Sold" },
+            { "Dividends", "Column_Dividends" },
+            { "NetCash", "Column_NetCash" }
         };
 
         private readonly HoldingRepository holdingRepository = new HoldingRepository();
         private readonly TransactionRepository transactionRepository = new TransactionRepository();
+        private readonly DividendRepository dividendRepository = new DividendRepository();
 
         public ReportsPanel()
         {
@@ -55,6 +63,7 @@ namespace Punk_Stocks.Panels
             reportTypeComboBox.Items.Add(LanguageManager.Get("Reports_Portfolio"));
             reportTypeComboBox.Items.Add(LanguageManager.Get("Reports_Sectors"));
             reportTypeComboBox.Items.Add(LanguageManager.Get("Reports_ProfitLoss"));
+            reportTypeComboBox.Items.Add(LanguageManager.Get("Reports_Monthly"));
             reportTypeComboBox.SelectedIndex = selected < 0 ? 0 : selected;
 
             SetupColumns();
@@ -107,6 +116,8 @@ namespace Punk_Stocks.Panels
                 return BuildSectors(userId);
             if (report == ProfitLossReport)
                 return BuildProfitLoss(userId);
+            if (report == MonthlyReport)
+                return BuildMonthly(userId);
             return BuildPortfolio(userId);
         }
 
@@ -227,6 +238,54 @@ namespace Punk_Stocks.Panels
             return rows;
         }
 
+        //money in and out for each calendar month, oldest first
+        private List<MonthlyRow> BuildMonthly(int userId)
+        {
+            List<Transaction> transactions = transactionRepository.GetRecent(userId, int.MaxValue);
+            List<Dividend> dividends = dividendRepository.GetForUser(userId);
+
+            //every month that has a trade or a dividend
+            List<DateTime> months = transactions.Select(t => FirstOfMonth(t.ExecutedAt))
+                .Union(dividends.Select(d => FirstOfMonth(d.PaidAt)))
+                .OrderBy(m => m)
+                .ToList();
+
+            var rows = new List<MonthlyRow>();
+            foreach (DateTime month in months)
+            {
+                List<Transaction> trades = transactions.Where(t => FirstOfMonth(t.ExecutedAt) == month).ToList();
+                decimal bought = trades.Where(t => t.TransactionType == (int)TransactionType.Buy).Sum(t => t.Quantity * t.PricePerShare);
+                decimal sold = trades.Where(t => t.TransactionType == (int)TransactionType.Sell).Sum(t => t.Quantity * t.PricePerShare);
+                decimal paid = dividends.Where(d => FirstOfMonth(d.PaidAt) == month).Sum(d => d.Amount);
+
+                rows.Add(new MonthlyRow
+                {
+                    Month = month.ToString("MMMM yyyy"),
+                    Trades = trades.Count,
+                    Bought = bought,
+                    Sold = sold,
+                    Dividends = paid,
+                    NetCash = sold + paid - bought
+                });
+            }
+
+            rows.Add(new MonthlyRow
+            {
+                Month = LanguageManager.Get("Reports_Total"),
+                Trades = rows.Sum(r => r.Trades),
+                Bought = rows.Sum(r => r.Bought),
+                Sold = rows.Sum(r => r.Sold),
+                Dividends = rows.Sum(r => r.Dividends),
+                NetCash = rows.Sum(r => r.NetCash)
+            });
+            return rows;
+        }
+
+        private static DateTime FirstOfMonth(DateTime date)
+        {
+            return new DateTime(date.Year, date.Month, 1);
+        }
+
         private static decimal Share(decimal value, decimal total)
         {
             return total == 0 ? 0 : value / total;
@@ -284,6 +343,17 @@ namespace Punk_Stocks.Panels
             public decimal Realized { get; set; }
             public decimal Unrealized { get; set; }
             public decimal Profit { get; set; }
+        }
+
+        //NetCash = sales + dividends - purchases
+        private class MonthlyRow
+        {
+            public string Month { get; set; }
+            public int Trades { get; set; }
+            public decimal Bought { get; set; }
+            public decimal Sold { get; set; }
+            public decimal Dividends { get; set; }
+            public decimal NetCash { get; set; }
         }
     }
 }

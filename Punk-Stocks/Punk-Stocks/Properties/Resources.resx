@@ -539,6 +539,27 @@ Simulated data and virtual money only.</value>
   <data name="Column_Unrealized" xml:space="preserve">
     <value>Unrealized</value>
   </data>
+  <data name="Reports_Monthly" xml:space="preserve">
+    <value>Monthly summary</value>
+  </data>
+  <data name="Column_Month" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="Column_Trades" xml:space="preserve">
+    <value>Trades</value>
+  </data>
+  <data name="Column_Bought" xml:space="preserve">
+    <value>Bought</value>
+  </data>
+  <data name="Column_Sold" xml:space="preserve">
+    <value>Sold</value>
+  </data>
+  <data name="Column_Dividends" xml:space="preserve">
+    <value>Dividends</value>
+  </data>
+  <data name="Column_NetCash" xml:space="preserve">
+    <value>Net cash flow</value>
+  </data>
   <data name="Glossary_Search" xml:space="preserve">
     <value>Search</value>
   </data>
