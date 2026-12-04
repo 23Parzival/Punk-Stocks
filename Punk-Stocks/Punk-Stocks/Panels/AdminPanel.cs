@@ -26,6 +26,7 @@ namespace Punk_Stocks.Panels
             titleLabel.Text = LanguageManager.Get("Nav_Admin");
             resetCashButton.Text = LanguageManager.Get("Admin_ResetCash");
             deleteUserButton.Text = LanguageManager.Get("Admin_DeleteUser");
+            marketEventButton.Text = LanguageManager.Get("Admin_TriggerEvent");
 
             idColumn.HeaderText = LanguageManager.Get("Column_ID");
             usernameColumn.HeaderText = LanguageManager.Get("Common_Username");
@@ -140,6 +141,12 @@ namespace Punk_Stocks.Panels
             }
 
             RefreshData();
+        }
+
+        private void marketEventButton_Click(object sender, EventArgs e)
+        {
+            MarketEventService.QueueManual();
+            MessageBox.Show(LanguageManager.Get("Admin_EventQueued"), LanguageManager.Get("Admin_TriggerEvent"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private static void ShowSaveError(Exception ex)

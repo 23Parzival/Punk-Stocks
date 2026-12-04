@@ -668,6 +668,12 @@ Données simulées et argent virtuel seulement.</value>
   <data name="Admin_CannotDeleteAdmin" xml:space="preserve">
     <value>Les comptes administrateurs ne peuvent pas être supprimés.</value>
   </data>
+  <data name="Admin_TriggerEvent" xml:space="preserve">
+    <value>Déclencher un événement</value>
+  </data>
+  <data name="Admin_EventQueued" xml:space="preserve">
+    <value>Un événement de marché aura lieu à la prochaine mise à jour des prix, d'ici 10 secondes.</value>
+  </data>
   <data name="Settings_Preferences" xml:space="preserve">
     <value>Préférences</value>
   </data>

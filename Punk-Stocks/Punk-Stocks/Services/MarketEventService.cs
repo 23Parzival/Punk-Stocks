@@ -66,6 +66,39 @@ namespace Punk_Stocks.Services
         {
             return (time - FirstWeek).Ticks / Week.Ticks;
         }
+
+        //an event triggered by admin
+        private static readonly object manualLock = new object();
+        private static readonly Random manualRandom = new Random();
+        private static bool manualQueued;
+
+        public static void QueueManual()
+        {
+            lock (manualLock)
+                manualQueued = true;
+        }
+
+        //returns the queued event once. the lock is there because ticks run on another thread
+        public static MarketEvent TakeManual(DateTime now, int stockCount)
+        {
+            lock (manualLock)
+            {
+                if (!manualQueued || stockCount == 0)
+                    return null;
+                manualQueued = false;
+
+                double size = MinChange + manualRandom.NextDouble() * (MaxChange - MinChange);
+                bool good = manualRandom.Next(2) == 0;
+
+                return new MarketEvent
+                {
+                    Time = now,
+                    StockIndex = manualRandom.Next(stockCount),
+                    Change = good ? size : -size,
+                    Headline = manualRandom.Next(HeadlineCount)
+                };
+            }
+        }
     }
 
     internal class MarketEvent

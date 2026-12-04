@@ -668,6 +668,12 @@ Simulated data and virtual money only.</value>
   <data name="Admin_CannotDeleteAdmin" xml:space="preserve">
     <value>Admin accounts cannot be deleted.</value>
   </data>
+  <data name="Admin_TriggerEvent" xml:space="preserve">
+    <value>Trigger market event</value>
+  </data>
+  <data name="Admin_EventQueued" xml:space="preserve">
+    <value>A market event will happen on the next price update, within 10 seconds.</value>
+  </data>
   <data name="Settings_Preferences" xml:space="preserve">
     <value>Preferences</value>
   </data>

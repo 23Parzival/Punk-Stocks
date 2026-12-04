@@ -79,6 +79,10 @@ namespace Punk_Stocks.Services
             List<MarketEvent> events = MarketEventService.Between(lastEventCheck, now, stocks.Count);
             lastEventCheck = now;
 
+            MarketEvent manual = MarketEventService.TakeManual(now, stocks.Count);
+            if (manual != null)
+                events.Add(manual);
+
             if (events.Count > 0)
                 recordHistory = true;
 

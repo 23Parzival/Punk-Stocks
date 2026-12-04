@@ -36,6 +36,7 @@ namespace Punk_Stocks.Panels
             this.actionsPanel = new System.Windows.Forms.Panel();
             this.resetCashButton = new System.Windows.Forms.Button();
             this.deleteUserButton = new System.Windows.Forms.Button();
+            this.marketEventButton = new System.Windows.Forms.Button();
             this.idColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.usernameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cashColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -87,6 +88,7 @@ namespace Punk_Stocks.Panels
             // 
             this.actionsPanel.Controls.Add(this.resetCashButton);
             this.actionsPanel.Controls.Add(this.deleteUserButton);
+            this.actionsPanel.Controls.Add(this.marketEventButton);
             this.actionsPanel.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.actionsPanel.Location = new System.Drawing.Point(0, 594);
             this.actionsPanel.Name = "actionsPanel";
@@ -115,6 +117,17 @@ namespace Punk_Stocks.Panels
             this.deleteUserButton.Text = "Delete user";
             this.deleteUserButton.UseVisualStyleBackColor = true;
             this.deleteUserButton.Click += new System.EventHandler(this.deleteUserButton_Click);
+            //
+            // marketEventButton
+            //
+            this.marketEventButton.Dock = System.Windows.Forms.DockStyle.Left;
+            this.marketEventButton.Location = new System.Drawing.Point(15, 10);
+            this.marketEventButton.Name = "marketEventButton";
+            this.marketEventButton.Size = new System.Drawing.Size(180, 35);
+            this.marketEventButton.TabIndex = 2;
+            this.marketEventButton.Text = "Trigger market event";
+            this.marketEventButton.UseVisualStyleBackColor = true;
+            this.marketEventButton.Click += new System.EventHandler(this.marketEventButton_Click);
             // 
             // idColumn
             // 
@@ -177,6 +190,7 @@ namespace Punk_Stocks.Panels
         private System.Windows.Forms.Panel actionsPanel;
         private System.Windows.Forms.Button resetCashButton;
         private System.Windows.Forms.Button deleteUserButton;
+        private System.Windows.Forms.Button marketEventButton;
         private System.Windows.Forms.DataGridViewTextBoxColumn idColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn usernameColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn cashColumn;
