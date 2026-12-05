@@ -45,6 +45,7 @@ namespace Punk_Stocks.Forms
             this.usernameLabel = new System.Windows.Forms.Label();
             this.validationErrorProvider = new System.Windows.Forms.ErrorProvider(this.components);
             this.changeLanguageLinkLabel = new System.Windows.Forms.LinkLabel();
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.validationErrorProvider)).BeginInit();
             this.SuspendLayout();
             // 
@@ -242,5 +243,6 @@ namespace Punk_Stocks.Forms
         private Label usernameLabel;
         private ErrorProvider validationErrorProvider;
         private LinkLabel changeLanguageLinkLabel;
+        private ToolTip toolTip;
     }
 }

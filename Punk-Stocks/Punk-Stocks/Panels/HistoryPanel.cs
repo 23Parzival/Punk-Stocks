@@ -50,6 +50,11 @@ namespace Punk_Stocks.Panels
             quantityColumn.HeaderText = LanguageManager.Get("Column_Quantity");
             priceColumn.HeaderText = LanguageManager.Get("Column_Price");
             totalColumn.HeaderText = LanguageManager.Get("Column_Total");
+
+            toolTip.SetToolTip(searchTextBox, LanguageManager.Get("Tip_HistorySearch"));
+            toolTip.SetToolTip(typeComboBox, LanguageManager.Get("Tip_HistoryType"));
+            toolTip.SetToolTip(fromDateTimePicker, LanguageManager.Get("Tip_HistoryFrom"));
+            toolTip.SetToolTip(toDateTimePicker, LanguageManager.Get("Tip_HistoryTo"));
         }
 
         public async void RefreshData()

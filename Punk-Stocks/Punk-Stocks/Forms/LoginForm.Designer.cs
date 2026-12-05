@@ -31,6 +31,7 @@ namespace Punk_Stocks.Forms
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.promptLabel = new System.Windows.Forms.Label();
             this.usernameLabel = new System.Windows.Forms.Label();
             this.passwordLabel = new System.Windows.Forms.Label();
@@ -40,6 +41,7 @@ namespace Punk_Stocks.Forms
             this.passwordTextBox = new System.Windows.Forms.TextBox();
             this.usernameTextBox = new System.Windows.Forms.TextBox();
             this.changeLanguageLinkLabel = new System.Windows.Forms.LinkLabel();
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.SuspendLayout();
             // 
             // promptLabel
@@ -177,5 +179,6 @@ namespace Punk_Stocks.Forms
         private TextBox passwordTextBox;
         private TextBox usernameTextBox;
         private LinkLabel changeLanguageLinkLabel;
+        private ToolTip toolTip;
     }
 }

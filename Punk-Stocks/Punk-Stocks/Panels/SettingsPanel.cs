@@ -41,6 +41,15 @@ namespace Punk_Stocks.Panels
             themeComboBox.SelectedIndex = (int)ThemeManager.Current;
 
             languageComboBox.SelectedIndex = (int)LanguageManager.Current;
+
+            toolTip.SetToolTip(languageComboBox, LanguageManager.Get("Tip_Language"));
+            toolTip.SetToolTip(themeComboBox, LanguageManager.Get("Tip_Theme"));
+            toolTip.SetToolTip(newUsernameTextBox, LanguageManager.Get("Tip_UsernameRules"));
+            toolTip.SetToolTip(changeUsernameButton, LanguageManager.Get("Tip_ChangeUsername"));
+            toolTip.SetToolTip(currentPasswordTextBox, LanguageManager.Get("Tip_CurrentPassword"));
+            toolTip.SetToolTip(newPasswordTextBox, LanguageManager.Get("Tip_PasswordRules"));
+            toolTip.SetToolTip(confirmPasswordTextBox, LanguageManager.Get("Tip_ConfirmPassword"));
+            toolTip.SetToolTip(changePasswordButton, LanguageManager.Get("Tip_ChangePassword"));
         }
 
         public void RefreshData()

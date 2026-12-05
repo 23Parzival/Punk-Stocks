@@ -33,6 +33,10 @@ namespace Punk_Stocks.Panels
             cashColumn.HeaderText = LanguageManager.Get("Column_Cash");
             adminColumn.HeaderText = LanguageManager.Get("Column_IsAdmin");
             createdColumn.HeaderText = LanguageManager.Get("Column_CreatedAt");
+
+            toolTip.SetToolTip(resetCashButton, LanguageManager.Get("Tip_ResetAccount"));
+            toolTip.SetToolTip(deleteUserButton, LanguageManager.Get("Tip_DeleteUser"));
+            toolTip.SetToolTip(marketEventButton, LanguageManager.Get("Tip_TriggerEvent"));
         }
 
         public async void RefreshData()

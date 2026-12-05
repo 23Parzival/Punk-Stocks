@@ -45,6 +45,9 @@ namespace Punk_Stocks.Panels
                 .ToList();
 
             ShowTerms(selected == null ? null : selected.Id);
+
+            toolTip.SetToolTip(searchTextBox, LanguageManager.Get("Tip_GlossarySearch"));
+            toolTip.SetToolTip(termsListBox, LanguageManager.Get("Tip_GlossaryTerms"));
         }
 
         public void RefreshData()

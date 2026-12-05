@@ -89,6 +89,16 @@ namespace Punk_Stocks.Forms
 
             foreach (UserControl panel in panels.Values)
                 ((IContentPanel)panel).ApplyLanguage();
+
+            toolTip.SetToolTip(dashboardButton, LanguageManager.Get("Tip_Dashboard"));
+            toolTip.SetToolTip(marketButton, LanguageManager.Get("Tip_Market"));
+            toolTip.SetToolTip(holdingsButton, LanguageManager.Get("Tip_Holdings"));
+            toolTip.SetToolTip(watchlistButton, LanguageManager.Get("Tip_Watchlist"));
+            toolTip.SetToolTip(historyButton, LanguageManager.Get("Tip_History"));
+            toolTip.SetToolTip(reportsButton, LanguageManager.Get("Tip_Reports"));
+            toolTip.SetToolTip(glossaryButton, LanguageManager.Get("Tip_Glossary"));
+            toolTip.SetToolTip(adminButton, LanguageManager.Get("Tip_Admin"));
+            toolTip.SetToolTip(settingsButton, LanguageManager.Get("Tip_Settings"));
         }
 
         private void LanguageManager_LanguageChanged(object sender, EventArgs e)

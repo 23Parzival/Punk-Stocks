@@ -55,6 +55,14 @@ namespace Punk_Stocks.Panels
             }
 
             UpdateSelection();
+
+            toolTip.SetToolTip(searchTextBox, LanguageManager.Get("Tip_MarketSearch"));
+            toolTip.SetToolTip(sectorComboBox, LanguageManager.Get("Tip_MarketSector"));
+            toolTip.SetToolTip(quantityNumericUpDown, LanguageManager.Get("Tip_Quantity"));
+            toolTip.SetToolTip(buyButton, LanguageManager.Get("Tip_Buy"));
+            toolTip.SetToolTip(sellButton, LanguageManager.Get("Tip_Sell"));
+            toolTip.SetToolTip(watchButton, LanguageManager.Get("Tip_Watch"));
+            toolTip.SetToolTip(alertButton, LanguageManager.Get("Tip_AddAlert"));
         }
 
         public async void RefreshData()

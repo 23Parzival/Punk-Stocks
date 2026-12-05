@@ -51,6 +51,15 @@ namespace Punk_Stocks.Forms
             backButton.Text = LanguageManager.Get("CreateUser_Back");
             loginLinkLabel.Text = LanguageManager.Get("CreateUser_LoginLink");
             changeLanguageLinkLabel.Text = "🌐 " + LanguageManager.NativeName(LanguageManager.Next(LanguageManager.Current));
+
+            toolTip.SetToolTip(usernameTextBox, LanguageManager.Get("Tip_UsernameRules"));
+            toolTip.SetToolTip(passwordTextBox, LanguageManager.Get("Tip_PasswordRules"));
+            toolTip.SetToolTip(passwordConfirmTextBox, LanguageManager.Get("Tip_ConfirmPassword"));
+            toolTip.SetToolTip(cashBalanceTextBox, LanguageManager.Get("Tip_StartingCash"));
+            toolTip.SetToolTip(createAccountButton, LanguageManager.Get("Tip_CreateAccount"));
+            toolTip.SetToolTip(backButton, LanguageManager.Get("Tip_BackToLogin"));
+            toolTip.SetToolTip(loginLinkLabel, LanguageManager.Get("Tip_BackToLogin"));
+            toolTip.SetToolTip(changeLanguageLinkLabel, LanguageManager.Get("Tip_ChangeLanguage"));
         }
 
         private async void createAccountButton_Click(object sender, EventArgs e)

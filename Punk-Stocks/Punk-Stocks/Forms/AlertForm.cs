@@ -37,6 +37,11 @@ namespace Punk_Stocks.Forms
             directionComboBox.Items.Add(LanguageManager.Get("Alert_Above"));
             directionComboBox.Items.Add(LanguageManager.Get("Alert_Below"));
             directionComboBox.SelectedIndex = (int)AlertDirection.Above;
+
+            toolTip.SetToolTip(directionComboBox, LanguageManager.Get("Tip_AlertDirection"));
+            toolTip.SetToolTip(targetNumericUpDown, LanguageManager.Get("Tip_AlertTarget"));
+            toolTip.SetToolTip(okButton, LanguageManager.Get("Tip_AlertSave"));
+            toolTip.SetToolTip(cancelButton, LanguageManager.Get("Tip_Cancel"));
         }
 
         private void okButton_Click(object sender, EventArgs e)

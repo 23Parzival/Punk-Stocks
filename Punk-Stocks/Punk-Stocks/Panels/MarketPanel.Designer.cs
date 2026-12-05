@@ -28,6 +28,7 @@ namespace Punk_Stocks.Panels
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -57,6 +58,7 @@ namespace Punk_Stocks.Panels
             this.estimateLabel = new System.Windows.Forms.Label();
             this.descriptionLabel = new System.Windows.Forms.Label();
             this.stockNameLabel = new System.Windows.Forms.Label();
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.filterPanel.SuspendLayout();
             this.gridPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.stocksGrid)).BeginInit();
@@ -396,5 +398,6 @@ namespace Punk_Stocks.Panels
         private System.Windows.Forms.Label estimateLabel;
         private System.Windows.Forms.Label descriptionLabel;
         private System.Windows.Forms.Label stockNameLabel;
+        private System.Windows.Forms.ToolTip toolTip;
     }
 }

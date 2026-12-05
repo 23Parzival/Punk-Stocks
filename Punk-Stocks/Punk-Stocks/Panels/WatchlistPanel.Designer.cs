@@ -28,6 +28,7 @@ namespace Punk_Stocks.Panels
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -50,6 +51,7 @@ namespace Punk_Stocks.Panels
             this.alertsActionsPanel = new System.Windows.Forms.Panel();
             this.removeAlertButton = new System.Windows.Forms.Button();
             this.alertsTitleLabel = new System.Windows.Forms.Label();
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.gridPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.watchlistGrid)).BeginInit();
             this.actionsPanel.SuspendLayout();
@@ -276,5 +278,6 @@ namespace Punk_Stocks.Panels
         private System.Windows.Forms.Panel alertsActionsPanel;
         private System.Windows.Forms.Button removeAlertButton;
         private System.Windows.Forms.Label alertsTitleLabel;
+        private System.Windows.Forms.ToolTip toolTip;
     }
 }

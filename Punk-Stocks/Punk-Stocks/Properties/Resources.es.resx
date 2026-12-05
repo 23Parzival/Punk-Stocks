@@ -755,4 +755,154 @@ Solo datos simulados y dinero virtual.</value>
   <data name="Auth_WrongPassword" xml:space="preserve">
     <value>La contraseña actual es incorrecta.</value>
   </data>
+  <data name="Tip_Dashboard" xml:space="preserve">
+    <value>Tu efectivo, tu patrimonio neto, el cambio del día y tus operaciones recientes</value>
+  </data>
+  <data name="Tip_Market" xml:space="preserve">
+    <value>Explorar acciones y comprar o vender títulos</value>
+  </data>
+  <data name="Tip_Holdings" xml:space="preserve">
+    <value>Las acciones que tienes y cómo van</value>
+  </data>
+  <data name="Tip_Watchlist" xml:space="preserve">
+    <value>Las acciones que sigues y tus alertas de precio</value>
+  </data>
+  <data name="Tip_History" xml:space="preserve">
+    <value>Todas las operaciones y dividendos, con filtros</value>
+  </data>
+  <data name="Tip_Reports" xml:space="preserve">
+    <value>Informes de cartera, sectores, ganancias y mensuales</value>
+  </data>
+  <data name="Tip_Glossary" xml:space="preserve">
+    <value>Definiciones de términos bursátiles</value>
+  </data>
+  <data name="Tip_Admin" xml:space="preserve">
+    <value>Gestionar los usuarios y el mercado</value>
+  </data>
+  <data name="Tip_Settings" xml:space="preserve">
+    <value>Idioma, tema, nombre de usuario y contraseña</value>
+  </data>
+  <data name="Tip_LoginUsername" xml:space="preserve">
+    <value>El nombre de usuario de tu cuenta de Punk-Stocks</value>
+  </data>
+  <data name="Tip_LoginPassword" xml:space="preserve">
+    <value>La contraseña de tu cuenta</value>
+  </data>
+  <data name="Tip_LoginButton" xml:space="preserve">
+    <value>Iniciar sesión con este usuario y esta contraseña</value>
+  </data>
+  <data name="Tip_Exit" xml:space="preserve">
+    <value>Cerrar Punk-Stocks</value>
+  </data>
+  <data name="Tip_CreateLink" xml:space="preserve">
+    <value>Crear una nueva cuenta de Punk-Stocks</value>
+  </data>
+  <data name="Tip_ChangeLanguage" xml:space="preserve">
+    <value>Cambiar al siguiente idioma</value>
+  </data>
+  <data name="Tip_UsernameRules" xml:space="preserve">
+    <value>De 4 a 50 caracteres</value>
+  </data>
+  <data name="Tip_PasswordRules" xml:space="preserve">
+    <value>Al menos 8 caracteres, con una mayúscula, una minúscula y un número</value>
+  </data>
+  <data name="Tip_ConfirmPassword" xml:space="preserve">
+    <value>Escribe la misma contraseña otra vez</value>
+  </data>
+  <data name="Tip_StartingCash" xml:space="preserve">
+    <value>El dinero virtual con el que empiezas, de 1000 a 300000</value>
+  </data>
+  <data name="Tip_CreateAccount" xml:space="preserve">
+    <value>Crear la cuenta con estos datos</value>
+  </data>
+  <data name="Tip_BackToLogin" xml:space="preserve">
+    <value>Volver a la pantalla de inicio de sesión</value>
+  </data>
+  <data name="Tip_AlertDirection" xml:space="preserve">
+    <value>Avisar cuando el precio suba o baje del objetivo</value>
+  </data>
+  <data name="Tip_AlertTarget" xml:space="preserve">
+    <value>El precio que activa la alerta</value>
+  </data>
+  <data name="Tip_AlertSave" xml:space="preserve">
+    <value>Guardar la alerta</value>
+  </data>
+  <data name="Tip_Cancel" xml:space="preserve">
+    <value>Cerrar sin guardar</value>
+  </data>
+  <data name="Tip_ResetAccount" xml:space="preserve">
+    <value>Eliminar las operaciones, posiciones, lista de seguimiento y alertas del usuario seleccionado, y devolverle su efectivo inicial</value>
+  </data>
+  <data name="Tip_DeleteUser" xml:space="preserve">
+    <value>Eliminar el usuario seleccionado y todos sus datos</value>
+  </data>
+  <data name="Tip_TriggerEvent" xml:space="preserve">
+    <value>Hacer que ocurra una noticia al azar en la próxima actualización de precios</value>
+  </data>
+  <data name="Tip_GlossarySearch" xml:space="preserve">
+    <value>Buscar en los términos y sus definiciones</value>
+  </data>
+  <data name="Tip_GlossaryTerms" xml:space="preserve">
+    <value>Elige un término para leer su definición</value>
+  </data>
+  <data name="Tip_HistorySearch" xml:space="preserve">
+    <value>Mostrar solo las filas cuyo símbolo contiene este texto</value>
+  </data>
+  <data name="Tip_HistoryType" xml:space="preserve">
+    <value>Mostrar solo compras, ventas o dividendos</value>
+  </data>
+  <data name="Tip_HistoryFrom" xml:space="preserve">
+    <value>Marca para ocultar las filas anteriores a esta fecha</value>
+  </data>
+  <data name="Tip_HistoryTo" xml:space="preserve">
+    <value>Marca para ocultar las filas posteriores a esta fecha</value>
+  </data>
+  <data name="Tip_MarketSearch" xml:space="preserve">
+    <value>Buscar por símbolo o nombre de la empresa</value>
+  </data>
+  <data name="Tip_MarketSector" xml:space="preserve">
+    <value>Mostrar solo las acciones de un sector</value>
+  </data>
+  <data name="Tip_Quantity" xml:space="preserve">
+    <value>Cuántos títulos comprar o vender</value>
+  </data>
+  <data name="Tip_Buy" xml:space="preserve">
+    <value>Comprar esta cantidad de títulos de la acción seleccionada</value>
+  </data>
+  <data name="Tip_Sell" xml:space="preserve">
+    <value>Vender esta cantidad de títulos de la acción seleccionada</value>
+  </data>
+  <data name="Tip_Watch" xml:space="preserve">
+    <value>Seguir la acción seleccionada en la página Seguimiento</value>
+  </data>
+  <data name="Tip_AddAlert" xml:space="preserve">
+    <value>Recibir un mensaje cuando la acción seleccionada llegue a un precio</value>
+  </data>
+  <data name="Tip_ReportType" xml:space="preserve">
+    <value>Qué informe crear</value>
+  </data>
+  <data name="Tip_Generate" xml:space="preserve">
+    <value>Crear el informe con tus datos actuales</value>
+  </data>
+  <data name="Tip_Language" xml:space="preserve">
+    <value>El idioma de la aplicación y cómo se muestran las fechas y los números</value>
+  </data>
+  <data name="Tip_Theme" xml:space="preserve">
+    <value>Colores claros u oscuros</value>
+  </data>
+  <data name="Tip_ChangeUsername" xml:space="preserve">
+    <value>Guardar el nuevo nombre de usuario</value>
+  </data>
+  <data name="Tip_CurrentPassword" xml:space="preserve">
+    <value>Tu contraseña actual</value>
+  </data>
+  <data name="Tip_ChangePassword" xml:space="preserve">
+    <value>Guardar la nueva contraseña</value>
+  </data>
+  <data name="Tip_RemoveWatch" xml:space="preserve">
+    <value>Dejar de seguir la acción seleccionada</value>
+  </data>
+  <data name="Tip_RemoveAlert" xml:space="preserve">
+    <value>Eliminar la alerta de precio seleccionada</value>
+  </data>
 </root>

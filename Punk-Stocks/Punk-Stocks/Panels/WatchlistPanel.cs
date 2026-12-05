@@ -49,6 +49,9 @@ namespace Punk_Stocks.Panels
 
             //condition and status are text, they need the new language too
             BindAlerts(alerts);
+
+            toolTip.SetToolTip(removeButton, LanguageManager.Get("Tip_RemoveWatch"));
+            toolTip.SetToolTip(removeAlertButton, LanguageManager.Get("Tip_RemoveAlert"));
         }
 
         public async void RefreshData()

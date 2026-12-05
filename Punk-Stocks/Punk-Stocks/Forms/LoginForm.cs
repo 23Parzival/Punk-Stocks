@@ -35,6 +35,13 @@ namespace Punk_Stocks.Forms
             exitButton.Text = LanguageManager.Get("Login_Exit");
             createUserLinkLabel.Text = LanguageManager.Get("Login_CreateLink");
             changeLanguageLinkLabel.Text = "🌐 " + LanguageManager.NativeName(LanguageManager.Next(LanguageManager.Current));
+
+            toolTip.SetToolTip(usernameTextBox, LanguageManager.Get("Tip_LoginUsername"));
+            toolTip.SetToolTip(passwordTextBox, LanguageManager.Get("Tip_LoginPassword"));
+            toolTip.SetToolTip(loginButton, LanguageManager.Get("Tip_LoginButton"));
+            toolTip.SetToolTip(exitButton, LanguageManager.Get("Tip_Exit"));
+            toolTip.SetToolTip(createUserLinkLabel, LanguageManager.Get("Tip_CreateLink"));
+            toolTip.SetToolTip(changeLanguageLinkLabel, LanguageManager.Get("Tip_ChangeLanguage"));
         }
 
         private void LanguageManager_LanguageChanged(object sender, EventArgs e)

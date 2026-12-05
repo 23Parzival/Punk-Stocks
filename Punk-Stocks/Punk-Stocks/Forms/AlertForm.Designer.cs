@@ -28,12 +28,14 @@ namespace Punk_Stocks.Forms
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.promptLabel = new System.Windows.Forms.Label();
             this.directionComboBox = new System.Windows.Forms.ComboBox();
             this.targetNumericUpDown = new System.Windows.Forms.NumericUpDown();
             this.currentPriceLabel = new System.Windows.Forms.Label();
             this.okButton = new System.Windows.Forms.Button();
             this.cancelButton = new System.Windows.Forms.Button();
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.targetNumericUpDown)).BeginInit();
             this.SuspendLayout();
             //
@@ -144,5 +146,6 @@ namespace Punk_Stocks.Forms
         private System.Windows.Forms.Label currentPriceLabel;
         private System.Windows.Forms.Button okButton;
         private System.Windows.Forms.Button cancelButton;
+        private System.Windows.Forms.ToolTip toolTip;
     }
 }

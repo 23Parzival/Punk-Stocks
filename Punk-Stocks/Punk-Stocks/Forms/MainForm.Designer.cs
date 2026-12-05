@@ -69,6 +69,7 @@ namespace Punk_Stocks.Forms
             this.contentPanel = new System.Windows.Forms.Panel();
             this.clockTimer = new System.Windows.Forms.Timer(this.components);
             this.priceTimer = new System.Windows.Forms.Timer(this.components);
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.menuStrip.SuspendLayout();
             this.statusStrip.SuspendLayout();
             this.sidebarPanel.SuspendLayout();
@@ -576,5 +577,6 @@ namespace Punk_Stocks.Forms
         private System.Windows.Forms.Timer clockTimer;
         private System.Windows.Forms.Timer priceTimer;
         private System.Windows.Forms.Panel bottomSeparator;
+        private System.Windows.Forms.ToolTip toolTip;
     }
 }

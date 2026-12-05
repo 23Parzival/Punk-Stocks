@@ -28,6 +28,7 @@ namespace Punk_Stocks.Panels
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.titleLabel = new System.Windows.Forms.Label();
             this.bodyPanel = new System.Windows.Forms.Panel();
             this.usernameGroupBox = new System.Windows.Forms.GroupBox();
@@ -47,6 +48,7 @@ namespace Punk_Stocks.Panels
             this.themeLabel = new System.Windows.Forms.Label();
             this.languageComboBox = new System.Windows.Forms.ComboBox();
             this.languageLabel = new System.Windows.Forms.Label();
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.bodyPanel.SuspendLayout();
             this.usernameGroupBox.SuspendLayout();
             this.passwordGroupBox.SuspendLayout();
@@ -287,5 +289,6 @@ namespace Punk_Stocks.Panels
         private System.Windows.Forms.Button changeUsernameButton;
         private System.Windows.Forms.TextBox newUsernameTextBox;
         private System.Windows.Forms.Label newUsernameLabel;
+        private System.Windows.Forms.ToolTip toolTip;
     }
 }

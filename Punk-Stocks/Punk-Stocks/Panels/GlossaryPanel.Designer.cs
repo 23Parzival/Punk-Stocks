@@ -28,6 +28,7 @@ namespace Punk_Stocks.Panels
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.titleLabel = new System.Windows.Forms.Label();
             this.searchPanel = new System.Windows.Forms.Panel();
             this.searchTextBox = new System.Windows.Forms.TextBox();
@@ -37,6 +38,7 @@ namespace Punk_Stocks.Panels
             this.definitionLabel = new System.Windows.Forms.Label();
             this.termLabel = new System.Windows.Forms.Label();
             this.termsListBox = new System.Windows.Forms.ListBox();
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.searchPanel.SuspendLayout();
             this.bodyPanel.SuspendLayout();
             this.definitionPanel.SuspendLayout();
@@ -164,5 +166,6 @@ namespace Punk_Stocks.Panels
         private System.Windows.Forms.Panel definitionPanel;
         private System.Windows.Forms.Label termLabel;
         private System.Windows.Forms.Label definitionLabel;
+        private System.Windows.Forms.ToolTip toolTip;
     }
 }

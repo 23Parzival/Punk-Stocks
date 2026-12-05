@@ -67,6 +67,9 @@ namespace Punk_Stocks.Panels
             reportTypeComboBox.SelectedIndex = selected < 0 ? 0 : selected;
 
             SetupColumns();
+
+            toolTip.SetToolTip(reportTypeComboBox, LanguageManager.Get("Tip_ReportType"));
+            toolTip.SetToolTip(generateButton, LanguageManager.Get("Tip_Generate"));
         }
 
         public void RefreshData()

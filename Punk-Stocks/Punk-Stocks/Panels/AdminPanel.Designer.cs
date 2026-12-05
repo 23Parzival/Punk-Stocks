@@ -28,6 +28,7 @@ namespace Punk_Stocks.Panels
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.titleLabel = new System.Windows.Forms.Label();
@@ -42,6 +43,7 @@ namespace Punk_Stocks.Panels
             this.cashColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.adminColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.createdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.toolTip = new System.Windows.Forms.ToolTip(this.components);
             this.gridPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.usersGrid)).BeginInit();
             this.actionsPanel.SuspendLayout();
@@ -196,5 +198,6 @@ namespace Punk_Stocks.Panels
         private System.Windows.Forms.DataGridViewTextBoxColumn cashColumn;
         private System.Windows.Forms.DataGridViewCheckBoxColumn adminColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn createdColumn;
+        private System.Windows.Forms.ToolTip toolTip;
     }
 }
