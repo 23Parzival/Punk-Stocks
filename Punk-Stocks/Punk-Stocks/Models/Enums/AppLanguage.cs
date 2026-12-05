@@ -7,6 +7,7 @@ namespace Punk_Stocks.Models.Enums
     internal enum AppLanguage
     {
         English,
-        French
+        French,
+        Spanish
     }
 }

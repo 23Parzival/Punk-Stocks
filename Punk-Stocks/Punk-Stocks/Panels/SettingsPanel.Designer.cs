@@ -230,7 +230,8 @@ namespace Punk_Stocks.Panels
             this.languageComboBox.FormattingEnabled = true;
             this.languageComboBox.Items.AddRange(new object[] {
             "English",
-            "Français"});
+            "Français",
+            "Español"});
             this.languageComboBox.Location = new System.Drawing.Point(160, 30);
             this.languageComboBox.Name = "languageComboBox";
             this.languageComboBox.Size = new System.Drawing.Size(240, 21);

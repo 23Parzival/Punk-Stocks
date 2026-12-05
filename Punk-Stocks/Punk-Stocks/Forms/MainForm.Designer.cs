@@ -42,6 +42,7 @@ namespace Punk_Stocks.Forms
             this.languageMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.englishMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.frenchMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.spanishMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.helpMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.glossaryMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.aboutMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -164,7 +165,8 @@ namespace Punk_Stocks.Forms
             // 
             this.languageMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.englishMenuItem,
-            this.frenchMenuItem});
+            this.frenchMenuItem,
+            this.spanishMenuItem});
             this.languageMenuItem.Name = "languageMenuItem";
             this.languageMenuItem.Size = new System.Drawing.Size(180, 22);
             this.languageMenuItem.Text = "&Language";
@@ -184,6 +186,14 @@ namespace Punk_Stocks.Forms
             this.frenchMenuItem.Size = new System.Drawing.Size(180, 22);
             this.frenchMenuItem.Text = "&Français";
             this.frenchMenuItem.Click += new System.EventHandler(this.frenchMenuItem_Click);
+            //
+            // spanishMenuItem
+            //
+            this.spanishMenuItem.Name = "spanishMenuItem";
+            this.spanishMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) | System.Windows.Forms.Keys.S)));
+            this.spanishMenuItem.Size = new System.Drawing.Size(180, 22);
+            this.spanishMenuItem.Text = "E&spañol";
+            this.spanishMenuItem.Click += new System.EventHandler(this.spanishMenuItem_Click);
             // 
             // helpMenuItem
             // 
@@ -539,6 +549,7 @@ namespace Punk_Stocks.Forms
         private System.Windows.Forms.ToolStripMenuItem languageMenuItem;
         private System.Windows.Forms.ToolStripMenuItem englishMenuItem;
         private System.Windows.Forms.ToolStripMenuItem frenchMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem spanishMenuItem;
         private System.Windows.Forms.ToolStripMenuItem helpMenuItem;
         private System.Windows.Forms.ToolStripMenuItem glossaryMenuItem;
         private System.Windows.Forms.ToolStripMenuItem aboutMenuItem;

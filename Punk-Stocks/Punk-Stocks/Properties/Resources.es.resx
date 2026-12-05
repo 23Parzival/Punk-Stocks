@@ -1,0 +1,758 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Error_Load" xml:space="preserve">
+    <value>No se pudieron cargar los datos:</value>
+  </data>
+  <data name="Error_Save" xml:space="preserve">
+    <value>No se pudieron guardar los cambios:</value>
+  </data>
+  <data name="Common_Username" xml:space="preserve">
+    <value>Usuario:</value>
+  </data>
+  <data name="Common_Password" xml:space="preserve">
+    <value>Contraseña:</value>
+  </data>
+  <data name="Login_Title" xml:space="preserve">
+    <value>Inicio de sesión de Punk-Stocks</value>
+  </data>
+  <data name="Login_Prompt" xml:space="preserve">
+    <value>Inicia sesión con tu cuenta de Punk-Stocks:</value>
+  </data>
+  <data name="Login_Button" xml:space="preserve">
+    <value>Iniciar sesión</value>
+  </data>
+  <data name="Login_Exit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="Login_CreateLink" xml:space="preserve">
+    <value>¿No tienes cuenta? Haz clic aquí para crear una.</value>
+  </data>
+  <data name="Login_Error" xml:space="preserve">
+    <value>No se pudo iniciar sesión:</value>
+  </data>
+  <data name="Login_FailedTitle" xml:space="preserve">
+    <value>Inicio de sesión fallido</value>
+  </data>
+  <data name="Login_SeedError" xml:space="preserve">
+    <value>No se pudieron cargar los datos del mercado:</value>
+  </data>
+  <data name="CreateUser_Title" xml:space="preserve">
+    <value>Creación de cuenta de Punk-Stocks</value>
+  </data>
+  <data name="CreateUser_Prompt" xml:space="preserve">
+    <value>Introduce tus datos para crear una nueva cuenta de Punk-Stocks:</value>
+  </data>
+  <data name="CreateUser_StartingCash" xml:space="preserve">
+    <value>Saldo inicial:</value>
+  </data>
+  <data name="CreateUser_ConfirmPassword" xml:space="preserve">
+    <value>Confirmar contraseña:</value>
+  </data>
+  <data name="CreateUser_Create" xml:space="preserve">
+    <value>Crear cuenta</value>
+  </data>
+  <data name="CreateUser_Back" xml:space="preserve">
+    <value>Volver</value>
+  </data>
+  <data name="CreateUser_LoginLink" xml:space="preserve">
+    <value>¿Ya tienes cuenta? Haz clic aquí para iniciar sesión.</value>
+  </data>
+  <data name="CreateUser_Error" xml:space="preserve">
+    <value>No se pudo crear la cuenta:</value>
+  </data>
+  <data name="CreateUser_FailedTitle" xml:space="preserve">
+    <value>Cuenta no creada</value>
+  </data>
+  <data name="CreateUser_Success" xml:space="preserve">
+    <value>¡Cuenta creada! Ya puedes iniciar sesión.</value>
+  </data>
+  <data name="CreateUser_SuccessTitle" xml:space="preserve">
+    <value>Bienvenido a Punk-Stocks</value>
+  </data>
+  <data name="Validation_UsernameTooShort" xml:space="preserve">
+    <value>El nombre de usuario debe tener al menos 4 caracteres.</value>
+  </data>
+  <data name="Validation_UsernameTooLong" xml:space="preserve">
+    <value>El nombre de usuario no puede superar los 50 caracteres.</value>
+  </data>
+  <data name="Validation_PasswordTooShort" xml:space="preserve">
+    <value>La contraseña debe tener al menos 8 caracteres.</value>
+  </data>
+  <data name="Validation_PasswordTooLong" xml:space="preserve">
+    <value>La contraseña no puede superar los 128 caracteres.</value>
+  </data>
+  <data name="Validation_PasswordComplexity" xml:space="preserve">
+    <value>Incluye una mayúscula, una minúscula y un número.</value>
+  </data>
+  <data name="Validation_PasswordMismatch" xml:space="preserve">
+    <value>Las contraseñas no coinciden.</value>
+  </data>
+  <data name="Validation_CashInvalid" xml:space="preserve">
+    <value>Introduce un número positivo, p. ej. 10000.</value>
+  </data>
+  <data name="Validation_CashRange" xml:space="preserve">
+    <value>El saldo inicial debe ser de al menos 1000 y no puede superar 300000.</value>
+  </data>
+  <data name="Auth_UsernameTaken" xml:space="preserve">
+    <value>Ese nombre de usuario ya está en uso.</value>
+  </data>
+  <data name="Auth_MissingCredentials" xml:space="preserve">
+    <value>Introduce tu usuario y tu contraseña.</value>
+  </data>
+  <data name="Auth_InvalidCredentials" xml:space="preserve">
+    <value>Usuario o contraseña incorrectos.</value>
+  </data>
+  <data name="Menu_File" xml:space="preserve">
+    <value>&amp;Archivo</value>
+  </data>
+  <data name="Menu_Refresh" xml:space="preserve">
+    <value>&amp;Actualizar acciones</value>
+  </data>
+  <data name="Menu_LogOut" xml:space="preserve">
+    <value>&amp;Cerrar sesión</value>
+  </data>
+  <data name="Menu_Exit" xml:space="preserve">
+    <value>&amp;Salir</value>
+  </data>
+  <data name="Menu_View" xml:space="preserve">
+    <value>&amp;Ver</value>
+  </data>
+  <data name="Menu_LightTheme" xml:space="preserve">
+    <value>Tema &amp;claro</value>
+  </data>
+  <data name="Menu_DarkTheme" xml:space="preserve">
+    <value>Tema &amp;oscuro</value>
+  </data>
+  <data name="Menu_Settings" xml:space="preserve">
+    <value>&amp;Configuración</value>
+  </data>
+  <data name="Menu_Language" xml:space="preserve">
+    <value>&amp;Idioma</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Ay&amp;uda</value>
+  </data>
+  <data name="Menu_Glossary" xml:space="preserve">
+    <value>&amp;Glosario</value>
+  </data>
+  <data name="Menu_About" xml:space="preserve">
+    <value>&amp;Acerca de</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Panel</value>
+  </data>
+  <data name="Nav_Market" xml:space="preserve">
+    <value>Mercado</value>
+  </data>
+  <data name="Nav_Holdings" xml:space="preserve">
+    <value>Posiciones</value>
+  </data>
+  <data name="Nav_Watchlist" xml:space="preserve">
+    <value>Seguimiento</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>Historial</value>
+  </data>
+  <data name="Nav_Reports" xml:space="preserve">
+    <value>Informes</value>
+  </data>
+  <data name="Nav_Glossary" xml:space="preserve">
+    <value>Glosario</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Administración</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="Status_User" xml:space="preserve">
+    <value>Usuario: {0}</value>
+  </data>
+  <data name="Status_Cash" xml:space="preserve">
+    <value>Efectivo: {0}</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Acerca de Punk-Stocks</value>
+  </data>
+  <data name="About_Message" xml:space="preserve">
+    <value>Punk-Stocks v1.0
+Un simulador de bolsa para nuevos inversores.
+Solo datos simulados y dinero virtual.</value>
+  </data>
+  <data name="Dashboard_Cash" xml:space="preserve">
+    <value>Efectivo</value>
+  </data>
+  <data name="Dashboard_HoldingsValue" xml:space="preserve">
+    <value>Valor de las posiciones</value>
+  </data>
+  <data name="Dashboard_NetWorth" xml:space="preserve">
+    <value>Patrimonio neto</value>
+  </data>
+  <data name="Dashboard_Profit" xml:space="preserve">
+    <value>Ganancia</value>
+  </data>
+  <data name="Dashboard_Recent" xml:space="preserve">
+    <value>Transacciones recientes</value>
+  </data>
+  <data name="Dashboard_Daily" xml:space="preserve">
+    <value>Ganancia/pérdida diaria</value>
+  </data>
+  <data name="Dashboard_Performance" xml:space="preserve">
+    <value>Rendimiento (últimas 24 horas)</value>
+  </data>
+  <data name="Column_ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Column_Date" xml:space="preserve">
+    <value>Fecha</value>
+  </data>
+  <data name="Column_Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Column_Symbol" xml:space="preserve">
+    <value>Símbolo</value>
+  </data>
+  <data name="Column_Company" xml:space="preserve">
+    <value>Empresa</value>
+  </data>
+  <data name="Column_Sector" xml:space="preserve">
+    <value>Sector</value>
+  </data>
+  <data name="Column_Quantity" xml:space="preserve">
+    <value>Cantidad</value>
+  </data>
+  <data name="Column_Price" xml:space="preserve">
+    <value>Precio</value>
+  </data>
+  <data name="Column_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Column_Volatility" xml:space="preserve">
+    <value>Volatilidad</value>
+  </data>
+  <data name="Column_DividendYield" xml:space="preserve">
+    <value>Rentabilidad por dividendo</value>
+  </data>
+  <data name="Market_Search" xml:space="preserve">
+    <value>Buscar:</value>
+  </data>
+  <data name="Market_Sector" xml:space="preserve">
+    <value>Sector:</value>
+  </data>
+  <data name="Market_Quantity" xml:space="preserve">
+    <value>Cantidad:</value>
+  </data>
+  <data name="Market_Buy" xml:space="preserve">
+    <value>Comprar</value>
+  </data>
+  <data name="Market_Sell" xml:space="preserve">
+    <value>Vender</value>
+  </data>
+  <data name="History_Dividend" xml:space="preserve">
+    <value>Dividendo</value>
+  </data>
+  <data name="History_Type" xml:space="preserve">
+    <value>Tipo:</value>
+  </data>
+  <data name="History_AllTypes" xml:space="preserve">
+    <value>Todos los tipos</value>
+  </data>
+  <data name="History_From" xml:space="preserve">
+    <value>Desde:</value>
+  </data>
+  <data name="History_To" xml:space="preserve">
+    <value>Hasta:</value>
+  </data>
+  <data name="Common_OK" xml:space="preserve">
+    <value>Aceptar</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Market_AddAlert" xml:space="preserve">
+    <value>Añadir alerta</value>
+  </data>
+  <data name="Market_AlertAdded" xml:space="preserve">
+    <value>Alerta añadida para {0}. Puedes verla en la página Seguimiento.</value>
+  </data>
+  <data name="Market_ConfirmBuy" xml:space="preserve">
+    <value>¿Comprar {0} títulos de {1} a {2} cada una, por unos {3}?</value>
+  </data>
+  <data name="Market_ConfirmSell" xml:space="preserve">
+    <value>¿Vender {0} títulos de {1} a {2} cada una, por unos {3}?</value>
+  </data>
+  <data name="Watchlist_Alerts" xml:space="preserve">
+    <value>Alertas de precio</value>
+  </data>
+  <data name="Watchlist_RemoveAlert" xml:space="preserve">
+    <value>Eliminar alerta</value>
+  </data>
+  <data name="Column_Condition" xml:space="preserve">
+    <value>Condición</value>
+  </data>
+  <data name="Column_Target" xml:space="preserve">
+    <value>Objetivo</value>
+  </data>
+  <data name="Column_Status" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Alert_Title" xml:space="preserve">
+    <value>Alerta de precio</value>
+  </data>
+  <data name="Event_Title" xml:space="preserve">
+    <value>Noticias del mercado</value>
+  </data>
+  <data name="Event_Good1" xml:space="preserve">
+    <value>{0} supera las expectativas de beneficios</value>
+  </data>
+  <data name="Event_Good2" xml:space="preserve">
+    <value>{0} firma un nuevo contrato importante</value>
+  </data>
+  <data name="Event_Good3" xml:space="preserve">
+    <value>{0} obtiene la aprobación de su nuevo producto</value>
+  </data>
+  <data name="Event_Bad1" xml:space="preserve">
+    <value>{0} no alcanza las expectativas de beneficios</value>
+  </data>
+  <data name="Event_Bad2" xml:space="preserve">
+    <value>{0} retira uno de sus productos</value>
+  </data>
+  <data name="Event_Bad3" xml:space="preserve">
+    <value>{0} está siendo investigada por las autoridades</value>
+  </data>
+  <data name="Alert_Prompt" xml:space="preserve">
+    <value>Avísame cuando {0} esté:</value>
+  </data>
+  <data name="Alert_CurrentPrice" xml:space="preserve">
+    <value>Precio actual: {0}</value>
+  </data>
+  <data name="Alert_Above" xml:space="preserve">
+    <value>Por encima de</value>
+  </data>
+  <data name="Alert_Below" xml:space="preserve">
+    <value>Por debajo de</value>
+  </data>
+  <data name="Alert_Waiting" xml:space="preserve">
+    <value>En espera</value>
+  </data>
+  <data name="Alert_Triggered" xml:space="preserve">
+    <value>Activada</value>
+  </data>
+  <data name="Alert_AlreadyAbove" xml:space="preserve">
+    <value>{0} ya está en {1} o por encima.</value>
+  </data>
+  <data name="Alert_AlreadyBelow" xml:space="preserve">
+    <value>{0} ya está en {1} o por debajo.</value>
+  </data>
+  <data name="Alert_WentAbove" xml:space="preserve">
+    <value>{0} superó {1} (ahora {2})</value>
+  </data>
+  <data name="Alert_WentBelow" xml:space="preserve">
+    <value>{0} bajó de {1} (ahora {2})</value>
+  </data>
+  <data name="Market_Watch" xml:space="preserve">
+    <value>Añadir a seguimiento</value>
+  </data>
+  <data name="Market_SelectStock" xml:space="preserve">
+    <value>Selecciona una acción</value>
+  </data>
+  <data name="Market_AllSectors" xml:space="preserve">
+    <value>Todos los sectores</value>
+  </data>
+  <data name="Market_EstimatedTotal" xml:space="preserve">
+    <value>Total estimado: {0}</value>
+  </data>
+  <data name="Market_WatchAdded" xml:space="preserve">
+    <value>{0} se añadió a tu lista de seguimiento.</value>
+  </data>
+  <data name="Market_WatchExists" xml:space="preserve">
+    <value>{0} ya está en tu lista de seguimiento.</value>
+  </data>
+  <data name="Column_AvgCost" xml:space="preserve">
+    <value>Costo prom.</value>
+  </data>
+  <data name="Column_MarketValue" xml:space="preserve">
+    <value>Valor de mercado</value>
+  </data>
+  <data name="Column_Profit" xml:space="preserve">
+    <value>Ganancia</value>
+  </data>
+  <data name="Column_Cash" xml:space="preserve">
+    <value>Efectivo</value>
+  </data>
+  <data name="Column_IsAdmin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Column_CreatedAt" xml:space="preserve">
+    <value>Creado</value>
+  </data>
+  <data name="Watchlist_Remove" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="Reports_Type" xml:space="preserve">
+    <value>Tipo de informe</value>
+  </data>
+  <data name="Reports_Generate" xml:space="preserve">
+    <value>Generar</value>
+  </data>
+  <data name="Reports_Portfolio" xml:space="preserve">
+    <value>Resumen de la cartera</value>
+  </data>
+  <data name="Reports_Sectors" xml:space="preserve">
+    <value>Distribución por sector</value>
+  </data>
+  <data name="Reports_ProfitLoss" xml:space="preserve">
+    <value>Ganancias y pérdidas por acción</value>
+  </data>
+  <data name="Reports_Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Column_Stocks" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="Column_Weight" xml:space="preserve">
+    <value>% de la cartera</value>
+  </data>
+  <data name="Column_Realized" xml:space="preserve">
+    <value>Realizada</value>
+  </data>
+  <data name="Column_Unrealized" xml:space="preserve">
+    <value>No realizada</value>
+  </data>
+  <data name="Reports_Monthly" xml:space="preserve">
+    <value>Resumen mensual</value>
+  </data>
+  <data name="Column_Month" xml:space="preserve">
+    <value>Mes</value>
+  </data>
+  <data name="Column_Trades" xml:space="preserve">
+    <value>Operaciones</value>
+  </data>
+  <data name="Column_Bought" xml:space="preserve">
+    <value>Compras</value>
+  </data>
+  <data name="Column_Sold" xml:space="preserve">
+    <value>Ventas</value>
+  </data>
+  <data name="Column_Dividends" xml:space="preserve">
+    <value>Dividendos</value>
+  </data>
+  <data name="Column_NetCash" xml:space="preserve">
+    <value>Flujo de caja neto</value>
+  </data>
+  <data name="Glossary_Search" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="Glossary_NoResults" xml:space="preserve">
+    <value>Ningún término coincide con tu búsqueda.</value>
+  </data>
+  <data name="Glossary_Stock_Term" xml:space="preserve">
+    <value>Acción</value>
+  </data>
+  <data name="Glossary_Stock_Definition" xml:space="preserve">
+    <value>Una pequeña parte de la propiedad de una empresa. Cada acción del Mercado tiene un símbolo (como un apodo corto), un sector y un precio que cambia con el tiempo.</value>
+  </data>
+  <data name="Glossary_Share_Term" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Glossary_Share_Definition" xml:space="preserve">
+    <value>Una unidad de una acción. Comprar 10 títulos significa que tienes 10 unidades de la acción de esa empresa, y tu dinero sube o baja 10 veces lo que se mueve el precio.</value>
+  </data>
+  <data name="Glossary_Portfolio_Term" xml:space="preserve">
+    <value>Cartera</value>
+  </data>
+  <data name="Glossary_Portfolio_Definition" xml:space="preserve">
+    <value>Todo lo que tienes en la aplicación: tu efectivo más todas tus posiciones. El Panel y el informe de la cartera muestran cómo va.</value>
+  </data>
+  <data name="Glossary_Holding_Term" xml:space="preserve">
+    <value>Posición</value>
+  </data>
+  <data name="Glossary_Holding_Definition" xml:space="preserve">
+    <value>Una acción que tienes ahora, con el número de títulos que posees. Cuando vendes todos tus títulos, la posición desaparece de la página Posiciones.</value>
+  </data>
+  <data name="Glossary_AvgCost_Term" xml:space="preserve">
+    <value>Costo promedio</value>
+  </data>
+  <data name="Glossary_AvgCost_Definition" xml:space="preserve">
+    <value>El precio promedio que pagaste por cada título de una posición. Si compras 10 títulos a 10 $ y otros 10 a 20 $, tu costo promedio es de 15 $. Vender no lo cambia.</value>
+  </data>
+  <data name="Glossary_MarketValue_Term" xml:space="preserve">
+    <value>Valor de mercado</value>
+  </data>
+  <data name="Glossary_MarketValue_Definition" xml:space="preserve">
+    <value>Lo que vale una posición ahora mismo: el número de títulos por el precio actual. Cambia cada vez que se mueve el precio.</value>
+  </data>
+  <data name="Glossary_Profit_Term" xml:space="preserve">
+    <value>Ganancia / pérdida</value>
+  </data>
+  <data name="Glossary_Profit_Definition" xml:space="preserve">
+    <value>Cuánto dinero ganaste o perdiste. Para una posición es el valor de mercado menos lo que pagaste (títulos por costo promedio). Verde significa ganancia y rojo, pérdida.</value>
+  </data>
+  <data name="Glossary_Realized_Term" xml:space="preserve">
+    <value>Ganancia realizada</value>
+  </data>
+  <data name="Glossary_Realized_Definition" xml:space="preserve">
+    <value>La ganancia o pérdida que aseguras al vender títulos. Es el precio de venta menos tu costo promedio, por el número de títulos vendidos. Ya no cambia con el precio.</value>
+  </data>
+  <data name="Glossary_Unrealized_Term" xml:space="preserve">
+    <value>Ganancia no realizada</value>
+  </data>
+  <data name="Glossary_Unrealized_Definition" xml:space="preserve">
+    <value>La ganancia o pérdida de los títulos que todavía tienes. Es solo «sobre el papel»: sigue cambiando con el precio hasta que vendas.</value>
+  </data>
+  <data name="Glossary_Sector_Term" xml:space="preserve">
+    <value>Sector</value>
+  </data>
+  <data name="Glossary_Sector_Definition" xml:space="preserve">
+    <value>La parte de la economía a la que pertenece una empresa, como Tecnología, Energía o Salud. Puedes filtrar el Mercado por sector, y el informe de sectores muestra cómo se reparte tu dinero entre ellos.</value>
+  </data>
+  <data name="Glossary_Volatility_Term" xml:space="preserve">
+    <value>Volatilidad</value>
+  </data>
+  <data name="Glossary_Volatility_Definition" xml:space="preserve">
+    <value>Cuánto tiende a saltar el precio de una acción. Una acción muy volátil puede subir o bajar mucho en poco tiempo; una de baja volatilidad se mueve despacio. Más volatilidad significa más riesgo, pero también más posibilidades de una gran ganancia.</value>
+  </data>
+  <data name="Glossary_Dividend_Term" xml:space="preserve">
+    <value>Dividendo</value>
+  </data>
+  <data name="Glossary_Dividend_Definition" xml:space="preserve">
+    <value>Dinero que una empresa paga a quienes tienen sus acciones, normalmente varias veces al año. Lo recibes en efectivo solo por tener la acción.</value>
+  </data>
+  <data name="Glossary_DividendYield_Term" xml:space="preserve">
+    <value>Rentabilidad por dividendo</value>
+  </data>
+  <data name="Glossary_DividendYield_Definition" xml:space="preserve">
+    <value>Cuánto paga una acción en dividendos cada año, como porcentaje de su precio. Una acción de 100 $ con una rentabilidad del 3 % paga unos 3 $ por título al año.</value>
+  </data>
+  <data name="Glossary_Watchlist_Term" xml:space="preserve">
+    <value>Lista de seguimiento</value>
+  </data>
+  <data name="Glossary_Watchlist_Definition" xml:space="preserve">
+    <value>Una lista de acciones que quieres vigilar sin comprarlas. Añade una acción desde la página Mercado y sigue su precio en la página Seguimiento.</value>
+  </data>
+  <data name="Glossary_Buy_Term" xml:space="preserve">
+    <value>Comprar</value>
+  </data>
+  <data name="Glossary_Buy_Definition" xml:space="preserve">
+    <value>Gastar efectivo para obtener títulos de una acción a su precio actual. Necesitas suficiente efectivo para pagar todos los títulos a la vez.</value>
+  </data>
+  <data name="Glossary_Sell_Term" xml:space="preserve">
+    <value>Vender</value>
+  </data>
+  <data name="Glossary_Sell_Definition" xml:space="preserve">
+    <value>Cambiar títulos de una acción por efectivo a su precio actual. Solo puedes vender títulos que tienes. Vender convierte la ganancia no realizada en ganancia realizada.</value>
+  </data>
+  <data name="Glossary_Diversification_Term" xml:space="preserve">
+    <value>Diversificación</value>
+  </data>
+  <data name="Glossary_Diversification_Definition" xml:space="preserve">
+    <value>Repartir tu dinero entre muchas acciones y sectores en lugar de ponerlo todo en una. Si una acción cae, las demás pueden suavizar la pérdida.</value>
+  </data>
+  <data name="Admin_ResetCash" xml:space="preserve">
+    <value>Restablecer cuenta</value>
+  </data>
+  <data name="Admin_DeleteUser" xml:space="preserve">
+    <value>Eliminar usuario</value>
+  </data>
+  <data name="Admin_ConfirmReset" xml:space="preserve">
+    <value>¿Restablecer a {0}? Se eliminarán todas sus posiciones, transacciones, lista de seguimiento y alertas, y su efectivo volverá al monto inicial.</value>
+  </data>
+  <data name="Admin_ResetDone" xml:space="preserve">
+    <value>{0} fue restablecido. Efectivo: {1}</value>
+  </data>
+  <data name="Admin_ConfirmDelete" xml:space="preserve">
+    <value>¿Eliminar a {0} y todos sus datos? Esta acción no se puede deshacer.</value>
+  </data>
+  <data name="Admin_CannotDeleteSelf" xml:space="preserve">
+    <value>No puedes eliminar tu propia cuenta.</value>
+  </data>
+  <data name="Admin_CannotDeleteAdmin" xml:space="preserve">
+    <value>Las cuentas de administrador no se pueden eliminar.</value>
+  </data>
+  <data name="Admin_TriggerEvent" xml:space="preserve">
+    <value>Provocar evento de mercado</value>
+  </data>
+  <data name="Admin_EventQueued" xml:space="preserve">
+    <value>Ocurrirá un evento de mercado en la próxima actualización de precios, dentro de 10 segundos.</value>
+  </data>
+  <data name="Settings_Preferences" xml:space="preserve">
+    <value>Preferencias</value>
+  </data>
+  <data name="Settings_Language" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Settings_Theme" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="Settings_LightTheme" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="Settings_DarkTheme" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="Settings_ChangePassword" xml:space="preserve">
+    <value>Cambiar contraseña</value>
+  </data>
+  <data name="Settings_CurrentPassword" xml:space="preserve">
+    <value>Contraseña actual</value>
+  </data>
+  <data name="Settings_NewPassword" xml:space="preserve">
+    <value>Nueva contraseña</value>
+  </data>
+  <data name="Settings_ConfirmPassword" xml:space="preserve">
+    <value>Confirmar contraseña</value>
+  </data>
+  <data name="Trade_InvalidQuantity" xml:space="preserve">
+    <value>La cantidad debe ser al menos 1.</value>
+  </data>
+  <data name="Trade_NotFound" xml:space="preserve">
+    <value>No se encontró la acción o el usuario.</value>
+  </data>
+  <data name="Trade_NotEnoughCash" xml:space="preserve">
+    <value>Efectivo insuficiente. Esta operación cuesta {0} y tienes {1}.</value>
+  </data>
+  <data name="Trade_NotEnoughShares" xml:space="preserve">
+    <value>Solo tienes {0} títulos de {1}.</value>
+  </data>
+  <data name="Trade_Bought" xml:space="preserve">
+    <value>Compraste {0} títulos de {1} por {2}.</value>
+  </data>
+  <data name="Trade_Sold" xml:space="preserve">
+    <value>Vendiste {0} títulos de {1} por {2}.</value>
+  </data>
+  <data name="Settings_ChangeUsername" xml:space="preserve">
+    <value>Cambiar nombre de usuario</value>
+  </data>
+  <data name="Settings_NewUsername" xml:space="preserve">
+    <value>Nuevo nombre de usuario</value>
+  </data>
+  <data name="Settings_UsernameChanged" xml:space="preserve">
+    <value>Tu nombre de usuario ahora es {0}.</value>
+  </data>
+  <data name="Settings_PasswordChanged" xml:space="preserve">
+    <value>Tu contraseña se ha cambiado.</value>
+  </data>
+  <data name="Auth_WrongPassword" xml:space="preserve">
+    <value>La contraseña actual es incorrecta.</value>
+  </data>
+</root>

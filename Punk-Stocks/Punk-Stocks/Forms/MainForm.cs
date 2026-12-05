@@ -73,6 +73,7 @@ namespace Punk_Stocks.Forms
 
             englishMenuItem.Checked = LanguageManager.Current == AppLanguage.English;
             frenchMenuItem.Checked = LanguageManager.Current == AppLanguage.French;
+            spanishMenuItem.Checked = LanguageManager.Current == AppLanguage.Spanish;
 
             dashboardButton.Text = LanguageManager.Get("Nav_Dashboard");
             marketButton.Text = LanguageManager.Get("Nav_Market");
@@ -93,6 +94,7 @@ namespace Punk_Stocks.Forms
         private void LanguageManager_LanguageChanged(object sender, EventArgs e)
         {
             ApplyLanguage();
+            RefreshActivePanel();
         }
 
         //internal so the settings panel can use it too
@@ -374,6 +376,11 @@ namespace Punk_Stocks.Forms
         private void frenchMenuItem_Click(object sender, EventArgs e)
         {
             ChangeLanguage(AppLanguage.French);
+        }
+
+        private void spanishMenuItem_Click(object sender, EventArgs e)
+        {
+            ChangeLanguage(AppLanguage.Spanish);
         }
 
         private void glossaryMenuItem_Click(object sender, EventArgs e)

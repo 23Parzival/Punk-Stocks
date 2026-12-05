@@ -1,22 +1,40 @@
 using Punk_Stocks.Models.Enums;
 using System;
 using System.Globalization;
+using System.Threading;
 
 namespace Punk_Stocks.Services
 {
     internal static class LanguageManager
     {
-        private static CultureInfo culture = CultureInfo.GetCultureInfo("en");
+        private static readonly string[] CultureNames = { "en-CA", "fr-CA", "es-ES" };
 
-        public static AppLanguage Current { get; private set; } = AppLanguage.English;
+        private static readonly string[] NativeNames = { "English", "Français", "Español" };
+
+        private static CultureInfo culture;
+
+        public static AppLanguage Current { get; private set; }
         public static event EventHandler LanguageChanged;
+
+        static LanguageManager()
+        {
+            UseCulture(AppLanguage.English);
+        }
 
         public static void SetLanguage(AppLanguage language)
         {
-            Current = language;
-            culture = CultureInfo.GetCultureInfo(language == AppLanguage.French ? "fr" : "en");
-
+            UseCulture(language);
             LanguageChanged?.Invoke(null, EventArgs.Empty);
+        }
+
+        public static AppLanguage Next(AppLanguage language)
+        {
+            return (AppLanguage)(((int)language + 1) % CultureNames.Length);
+        }
+
+        public static string NativeName(AppLanguage language)
+        {
+            return NativeNames[(int)language];
         }
 
         public static string Get(string key)
@@ -27,6 +45,19 @@ namespace Punk_Stocks.Services
         public static string Format(string key, params object[] args)
         {
             return string.Format(Get(key), args);
+        }
+
+        private static void UseCulture(AppLanguage language)
+        {
+            Current = language;
+
+            culture = (CultureInfo)CultureInfo.GetCultureInfo(CultureNames[(int)language]).Clone();
+            culture.NumberFormat.CurrencySymbol = "$";
+
+            CultureInfo.DefaultThreadCurrentCulture = culture;
+            CultureInfo.DefaultThreadCurrentUICulture = culture;
+            Thread.CurrentThread.CurrentCulture = culture;
+            Thread.CurrentThread.CurrentUICulture = culture;
         }
     }
 }

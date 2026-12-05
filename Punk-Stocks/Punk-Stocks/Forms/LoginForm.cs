@@ -34,7 +34,7 @@ namespace Punk_Stocks.Forms
             loginButton.Text = LanguageManager.Get("Login_Button");
             exitButton.Text = LanguageManager.Get("Login_Exit");
             createUserLinkLabel.Text = LanguageManager.Get("Login_CreateLink");
-            changeLanguageLinkLabel.Text = LanguageManager.Current == AppLanguage.English ? "🌐 Français" : "🌐 English";
+            changeLanguageLinkLabel.Text = "🌐 " + LanguageManager.NativeName(LanguageManager.Next(LanguageManager.Current));
         }
 
         private void LanguageManager_LanguageChanged(object sender, EventArgs e)
@@ -143,7 +143,7 @@ namespace Punk_Stocks.Forms
 
         private void changeLanguageLinkLabel_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            LanguageManager.SetLanguage(LanguageManager.Current == AppLanguage.English ? AppLanguage.French : AppLanguage.English);
+            LanguageManager.SetLanguage(LanguageManager.Next(LanguageManager.Current));
         }
     }
 }
