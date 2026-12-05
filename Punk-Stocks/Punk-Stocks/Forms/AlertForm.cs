@@ -19,6 +19,7 @@ namespace Punk_Stocks.Forms
             InitializeComponent();
             this.stock = stock;
             ApplyLanguage();
+            ThemeManager.Apply(this);
 
             //start at the current price
             targetNumericUpDown.Value = Math.Max(targetNumericUpDown.Minimum, Math.Min(targetNumericUpDown.Maximum, stock.CurrentPrice));

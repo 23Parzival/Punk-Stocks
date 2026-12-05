@@ -114,6 +114,7 @@ namespace Punk_Stocks.Forms
             // logOutMenuItem
             // 
             this.logOutMenuItem.Name = "logOutMenuItem";
+            this.logOutMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.L)));
             this.logOutMenuItem.Size = new System.Drawing.Size(180, 22);
             this.logOutMenuItem.Text = "&Log Out";
             this.logOutMenuItem.Click += new System.EventHandler(this.logOutMenuItem_Click);
@@ -121,6 +122,7 @@ namespace Punk_Stocks.Forms
             // exitMenuItem
             // 
             this.exitMenuItem.Name = "exitMenuItem";
+            this.exitMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Alt | System.Windows.Forms.Keys.F4)));
             this.exitMenuItem.Size = new System.Drawing.Size(180, 22);
             this.exitMenuItem.Text = "E&xit";
             this.exitMenuItem.Click += new System.EventHandler(this.exitMenuItem_Click);
@@ -137,6 +139,7 @@ namespace Punk_Stocks.Forms
             // lightThemeMenuItem
             // 
             this.lightThemeMenuItem.Name = "lightThemeMenuItem";
+            this.lightThemeMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) | System.Windows.Forms.Keys.L)));
             this.lightThemeMenuItem.Size = new System.Drawing.Size(180, 22);
             this.lightThemeMenuItem.Text = "&Light Theme";
             this.lightThemeMenuItem.Click += new System.EventHandler(this.lightThemeMenuItem_Click);
@@ -144,6 +147,7 @@ namespace Punk_Stocks.Forms
             // darkThemeMenuItem
             // 
             this.darkThemeMenuItem.Name = "darkThemeMenuItem";
+            this.darkThemeMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) | System.Windows.Forms.Keys.D)));
             this.darkThemeMenuItem.Size = new System.Drawing.Size(180, 22);
             this.darkThemeMenuItem.Text = "&Dark Theme";
             this.darkThemeMenuItem.Click += new System.EventHandler(this.darkThemeMenuItem_Click);
@@ -168,6 +172,7 @@ namespace Punk_Stocks.Forms
             // englishMenuItem
             // 
             this.englishMenuItem.Name = "englishMenuItem";
+            this.englishMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) | System.Windows.Forms.Keys.E)));
             this.englishMenuItem.Size = new System.Drawing.Size(180, 22);
             this.englishMenuItem.Text = "&English";
             this.englishMenuItem.Click += new System.EventHandler(this.englishMenuItem_Click);
@@ -175,6 +180,7 @@ namespace Punk_Stocks.Forms
             // frenchMenuItem
             // 
             this.frenchMenuItem.Name = "frenchMenuItem";
+            this.frenchMenuItem.ShortcutKeys = ((System.Windows.Forms.Keys)(((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.Shift) | System.Windows.Forms.Keys.F)));
             this.frenchMenuItem.Size = new System.Drawing.Size(180, 22);
             this.frenchMenuItem.Text = "&Français";
             this.frenchMenuItem.Click += new System.EventHandler(this.frenchMenuItem_Click);
@@ -191,6 +197,7 @@ namespace Punk_Stocks.Forms
             // glossaryMenuItem
             // 
             this.glossaryMenuItem.Name = "glossaryMenuItem";
+            this.glossaryMenuItem.ShortcutKeys = System.Windows.Forms.Keys.F1;
             this.glossaryMenuItem.Size = new System.Drawing.Size(180, 22);
             this.glossaryMenuItem.Text = "&Glossary";
             this.glossaryMenuItem.Click += new System.EventHandler(this.glossaryMenuItem_Click);

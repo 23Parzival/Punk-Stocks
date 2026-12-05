@@ -38,7 +38,11 @@ namespace Punk_Stocks.Forms
             SessionManager.CashChanged += SessionManager_CashChanged;
             LanguageManager.LanguageChanged += LanguageManager_LanguageChanged;
 
+            ThemeManager.SetTheme((AppTheme)user.Theme);
+            ThemeManager.ThemeChanged += ThemeManager_ThemeChanged;
+
             ApplyLanguage();
+            ApplyTheme();
             clockLabel.Text = DateTime.Now.ToString("HH:mm:ss");
             ShowPanel(dashboardButton);
             StartPriceSimulation();
@@ -49,6 +53,7 @@ namespace Punk_Stocks.Forms
             priceTimer.Stop();
             SessionManager.CashChanged -= SessionManager_CashChanged;
             LanguageManager.LanguageChanged -= LanguageManager_LanguageChanged;
+            ThemeManager.ThemeChanged -= ThemeManager_ThemeChanged;
         }
 
         private void ApplyLanguage()
@@ -103,6 +108,38 @@ namespace Punk_Stocks.Forms
             try
             {
                 await Task.Run(() => userRepository.UpdateLanguage(user.UserID, (int)language));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(LanguageManager.Get("Error_Save") + "\n" + ex.Message, LanguageManager.Get("Error_Title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ApplyTheme()
+        {
+            ThemeManager.Apply(this);
+            lightThemeMenuItem.Checked = ThemeManager.Current == AppTheme.Light;
+            darkThemeMenuItem.Checked = ThemeManager.Current == AppTheme.Dark;
+        }
+
+        private void ThemeManager_ThemeChanged(object sender, EventArgs e)
+        {
+            ApplyTheme();
+            RefreshActivePanel();
+        }
+
+        internal async void ChangeTheme(AppTheme theme)
+        {
+            User user = SessionManager.CurrentUser;
+            if (user == null || ThemeManager.Current == theme)
+                return;
+
+            ThemeManager.SetTheme(theme);
+            user.Theme = (int)theme;
+
+            try
+            {
+                await Task.Run(() => userRepository.UpdateTheme(user.UserID, (int)theme));
             }
             catch (Exception ex)
             {
@@ -247,6 +284,7 @@ namespace Punk_Stocks.Forms
             {
                 panel = CreatePanel(button);
                 panel.Dock = DockStyle.Fill;
+                ThemeManager.Apply(panel);
                 panels.Add(button, panel);
                 contentPanel.Controls.Add(panel);
             }
@@ -320,10 +358,12 @@ namespace Punk_Stocks.Forms
 
         private void lightThemeMenuItem_Click(object sender, EventArgs e)
         {
+            ChangeTheme(AppTheme.Light);
         }
 
         private void darkThemeMenuItem_Click(object sender, EventArgs e)
         {
+            ChangeTheme(AppTheme.Dark);
         }
 
         private void englishMenuItem_Click(object sender, EventArgs e)

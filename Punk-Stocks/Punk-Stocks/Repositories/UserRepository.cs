@@ -45,6 +45,19 @@ namespace Punk_Stocks.Repositories
             }
         }
 
+        public void UpdateTheme(int userId, int theme)
+        {
+            using (var db = new PunkStocksDBEntities())
+            {
+                User user = db.Users.Find(userId);
+                if (user == null)
+                    return;
+
+                user.Theme = theme;
+                db.SaveChanges();
+            }
+        }
+
         public User GetById(int userId)
         {
             using (var db = new PunkStocksDBEntities())

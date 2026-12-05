@@ -704,6 +704,12 @@ Données simulées et argent virtuel seulement.</value>
   <data name="Settings_Theme" xml:space="preserve">
     <value>Thème</value>
   </data>
+  <data name="Settings_LightTheme" xml:space="preserve">
+    <value>Clair</value>
+  </data>
+  <data name="Settings_DarkTheme" xml:space="preserve">
+    <value>Sombre</value>
+  </data>
   <data name="Settings_ChangePassword" xml:space="preserve">
     <value>Changer le mot de passe</value>
   </data>

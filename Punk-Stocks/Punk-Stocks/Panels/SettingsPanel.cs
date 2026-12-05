@@ -35,17 +35,17 @@ namespace Punk_Stocks.Panels
             confirmPasswordLabel.Text = LanguageManager.Get("Settings_ConfirmPassword");
             changePasswordButton.Text = LanguageManager.Get("Settings_ChangePassword");
 
-            int theme = themeComboBox.SelectedIndex;
             themeComboBox.Items.Clear();
-            themeComboBox.Items.Add(LanguageManager.Get("Menu_LightTheme"));
-            themeComboBox.Items.Add(LanguageManager.Get("Menu_DarkTheme"));
-            themeComboBox.SelectedIndex = theme < 0 ? 0 : theme;
+            themeComboBox.Items.Add(LanguageManager.Get("Settings_LightTheme"));
+            themeComboBox.Items.Add(LanguageManager.Get("Settings_DarkTheme"));
+            themeComboBox.SelectedIndex = (int)ThemeManager.Current;
 
             languageComboBox.SelectedIndex = (int)LanguageManager.Current;
         }
 
         public void RefreshData()
         {
+            themeComboBox.SelectedIndex = (int)ThemeManager.Current;
         }
 
         private void languageComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -57,7 +57,9 @@ namespace Punk_Stocks.Panels
 
         private void themeComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            //change theme. may not end up adding this feature
+            MainForm mainForm = FindForm() as MainForm;
+            if (mainForm != null && themeComboBox.SelectedIndex >= 0)
+                mainForm.ChangeTheme((AppTheme)themeComboBox.SelectedIndex);
         }
 
         private async void changeUsernameButton_Click(object sender, EventArgs e)

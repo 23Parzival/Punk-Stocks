@@ -221,6 +221,7 @@
     <Compile Include="Services\PortfolioService.cs" />
     <Compile Include="Services\PriceSimulator.cs" />
     <Compile Include="Services\StockSeeder.cs" />
+    <Compile Include="Services\ThemeManager.cs" />
     <Compile Include="Services\TradeResult.cs" />
     <Compile Include="Services\TradeService.cs" />
     <Compile Include="Services\ValidationService.cs" />

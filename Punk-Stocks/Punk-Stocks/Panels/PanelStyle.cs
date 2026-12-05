@@ -35,7 +35,7 @@ namespace Punk_Stocks.Panels
                 return GainColor;
             if (value < 0)
                 return LossColor;
-            return Color.Black;
+            return ThemeManager.TextColor;
         }
 
         public static void ShowLoadError(Exception ex)
