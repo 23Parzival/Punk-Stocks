@@ -1,7 +1,9 @@
+using Punk_Stocks.Forms;
 using Punk_Stocks.Repositories;
 using Punk_Stocks.Services;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -10,23 +12,30 @@ namespace Punk_Stocks.Panels
     public partial class AdminPanel : UserControl, IContentPanel
     {
         private readonly UserRepository userRepository = new UserRepository();
+        private readonly StockRepository stockRepository = new StockRepository();
 
-        //same order as the grid rows, a row index fits its user
         private List<User> users = new List<User>();
+        private List<Stock> stocks = new List<Stock>();
+
+        private bool fillingSpeeds;
 
         public AdminPanel()
         {
             InitializeComponent();
             PanelStyle.StyleGrid(usersGrid);
+            PanelStyle.StyleGrid(stocksGrid);
             ApplyLanguage();
+            UpdateUserButtons();
+            UpdateStockButtons();
         }
 
         public void ApplyLanguage()
         {
             titleLabel.Text = LanguageManager.Get("Nav_Admin");
+
+            usersGroupBox.Text = LanguageManager.Get("Admin_Users");
             resetCashButton.Text = LanguageManager.Get("Admin_ResetCash");
             deleteUserButton.Text = LanguageManager.Get("Admin_DeleteUser");
-            marketEventButton.Text = LanguageManager.Get("Admin_TriggerEvent");
 
             idColumn.HeaderText = LanguageManager.Get("Column_ID");
             usernameColumn.HeaderText = LanguageManager.Get("Common_Username");
@@ -34,17 +43,56 @@ namespace Punk_Stocks.Panels
             adminColumn.HeaderText = LanguageManager.Get("Column_IsAdmin");
             createdColumn.HeaderText = LanguageManager.Get("Column_CreatedAt");
 
+            marketGroupBox.Text = LanguageManager.Get("Admin_Market");
+            speedLabel.Text = LanguageManager.Get("Admin_Speed");
+            marketEventButton.Text = LanguageManager.Get("Admin_TriggerEvent");
+            addStockButton.Text = LanguageManager.Get("Admin_AddStock");
+            editStockButton.Text = LanguageManager.Get("Admin_EditStock");
+
+            stockSymbolColumn.HeaderText = LanguageManager.Get("Column_Symbol");
+            stockCompanyColumn.HeaderText = LanguageManager.Get("Column_Company");
+            stockSectorColumn.HeaderText = LanguageManager.Get("Column_Sector");
+            stockPriceColumn.HeaderText = LanguageManager.Get("Column_Price");
+            stockVolatilityColumn.HeaderText = LanguageManager.Get("Column_Volatility");
+            stockDividendColumn.HeaderText = LanguageManager.Get("Column_DividendYield");
+
+            FillSpeeds();
+
             toolTip.SetToolTip(resetCashButton, LanguageManager.Get("Tip_ResetAccount"));
             toolTip.SetToolTip(deleteUserButton, LanguageManager.Get("Tip_DeleteUser"));
+            toolTip.SetToolTip(speedComboBox, LanguageManager.Get("Tip_Speed"));
             toolTip.SetToolTip(marketEventButton, LanguageManager.Get("Tip_TriggerEvent"));
+            toolTip.SetToolTip(addStockButton, LanguageManager.Get("Tip_AddStock"));
+            toolTip.SetToolTip(editStockButton, LanguageManager.Get("Tip_EditStock"));
+        }
+
+        private void FillSpeeds()
+        {
+            fillingSpeeds = true;
+            speedComboBox.Items.Clear();
+            foreach (int speed in PriceSimulator.Speeds)
+            {
+                if (speed == 0)
+                    speedComboBox.Items.Add(LanguageManager.Get("Admin_SpeedPaused"));
+                else if (speed == 1)
+                    speedComboBox.Items.Add(LanguageManager.Get("Admin_SpeedNormal"));
+                else
+                    speedComboBox.Items.Add(LanguageManager.Format("Admin_SpeedFaster", speed));
+            }
+            speedComboBox.SelectedIndex = Math.Max(0, Array.IndexOf(PriceSimulator.Speeds, PriceSimulator.Speed));
+            fillingSpeeds = false;
+
+            UpdateEventButton();
         }
 
         public async void RefreshData()
         {
-            List<User> loaded;
+            List<User> loadedUsers;
+            List<Stock> loadedStocks;
             try
             {
-                loaded = await Task.Run(() => userRepository.GetAll());
+                loadedUsers = await Task.Run(() => userRepository.GetAll());
+                loadedStocks = await Task.Run(() => stockRepository.GetAll());
             }
             catch (Exception ex)
             {
@@ -52,26 +100,54 @@ namespace Punk_Stocks.Panels
                 return;
             }
 
-            BindGrid(loaded);
+            BindUsers(loadedUsers);
+            BindStocks(loadedStocks, null);
         }
 
-        private void BindGrid(List<User> loaded)
+        private void BindUsers(List<User> loaded)
         {
-            //keep the selected user when the grid refreshes
             User selected = SelectedUser();
+            int scroll = usersGrid.FirstDisplayedScrollingRowIndex;
 
             users = loaded;
             usersGrid.DataSource = users;
 
             if (selected != null)
-            {
-                int index = users.FindIndex(u => u.UserID == selected.UserID);
-                if (index >= 0)
-                    usersGrid.CurrentCell = usersGrid.Rows[index].Cells[idColumn.Index];
-            }
+                SelectRow(usersGrid, users.FindIndex(u => u.UserID == selected.UserID), idColumn.Index);
+            KeepScroll(usersGrid, scroll);
 
-            resetCashButton.Enabled = users.Count > 0;
-            deleteUserButton.Enabled = users.Count > 0;
+            UpdateUserButtons();
+        }
+
+        //selectSymbol picks that stock, otherwise the selected stock stays selected
+        private void BindStocks(List<Stock> loaded, string selectSymbol)
+        {
+            Stock selected = SelectedStock();
+            int scroll = stocksGrid.FirstDisplayedScrollingRowIndex;
+            string symbol = selectSymbol ?? selected?.Symbol;
+
+            stocks = loaded;
+            stocksGrid.DataSource = stocks;
+
+            if (symbol != null)
+                SelectRow(stocksGrid, stocks.FindIndex(s => s.Symbol == symbol), stockSymbolColumn.Index);
+            if (selectSymbol == null)
+                KeepScroll(stocksGrid, scroll);
+
+            UpdateStockButtons();
+        }
+
+        private static void SelectRow(DataGridView grid, int index, int columnIndex)
+        {
+            if (index >= 0)
+                grid.CurrentCell = grid.Rows[index].Cells[columnIndex];
+        }
+
+        //stops the grids from jumping back to the top since they reload every price update
+        private static void KeepScroll(DataGridView grid, int scroll)
+        {
+            if (scroll >= 0 && scroll < grid.RowCount)
+                grid.FirstDisplayedScrollingRowIndex = scroll;
         }
 
         private User SelectedUser()
@@ -80,6 +156,43 @@ namespace Punk_Stocks.Panels
                 return null;
 
             return users[usersGrid.CurrentRow.Index];
+        }
+
+        private Stock SelectedStock()
+        {
+            if (stocksGrid.CurrentRow == null || stocksGrid.CurrentRow.Index >= stocks.Count)
+                return null;
+
+            return stocks[stocksGrid.CurrentRow.Index];
+        }
+
+        private void UpdateUserButtons()
+        {
+            User user = SelectedUser();
+            User current = SessionManager.CurrentUser;
+
+            resetCashButton.Enabled = user != null;
+            deleteUserButton.Enabled = user != null && !user.IsAdmin && (current == null || user.UserID != current.UserID);
+        }
+
+        private void UpdateStockButtons()
+        {
+            editStockButton.Enabled = SelectedStock() != null;
+        }
+
+        private void UpdateEventButton()
+        {
+            marketEventButton.Enabled = PriceSimulator.Speed != 0;
+        }
+
+        private void usersGrid_SelectionChanged(object sender, EventArgs e)
+        {
+            UpdateUserButtons();
+        }
+
+        private void stocksGrid_SelectionChanged(object sender, EventArgs e)
+        {
+            UpdateStockButtons();
         }
 
         private async void resetCashButton_Click(object sender, EventArgs e)
@@ -147,10 +260,69 @@ namespace Punk_Stocks.Panels
             RefreshData();
         }
 
+        private void speedComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (fillingSpeeds || speedComboBox.SelectedIndex < 0)
+                return;
+
+            PriceSimulator.Speed = PriceSimulator.Speeds[speedComboBox.SelectedIndex];
+            UpdateEventButton();
+        }
+
         private void marketEventButton_Click(object sender, EventArgs e)
         {
             MarketEventService.QueueManual();
             MessageBox.Show(LanguageManager.Get("Admin_EventQueued"), LanguageManager.Get("Admin_TriggerEvent"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void addStockButton_Click(object sender, EventArgs e)
+        {
+            EditStock(null);
+        }
+
+        private void editStockButton_Click(object sender, EventArgs e)
+        {
+            Stock stock = SelectedStock();
+            if (stock != null)
+                EditStock(stock);
+        }
+
+        private void stocksGrid_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.RowIndex < stocks.Count)
+                EditStock(stocks[e.RowIndex]);
+        }
+
+        //null to add
+        private async void EditStock(Stock stock)
+        {
+            List<string> sectors = stocks.Select(s => s.Sector).Distinct().OrderBy(s => s).ToList();
+
+            Stock changed;
+            using (var form = new StockForm(stock, sectors))
+            {
+                if (form.ShowDialog(this) != DialogResult.OK)
+                    return;
+                changed = form.Stock;
+            }
+
+            List<Stock> loaded;
+            try
+            {
+                if (stock == null)
+                    await Task.Run(() => stockRepository.Add(changed));
+                else
+                    await Task.Run(() => stockRepository.Update(changed));
+
+                loaded = await Task.Run(() => stockRepository.GetAll());
+            }
+            catch (Exception ex)
+            {
+                ShowSaveError(ex);
+                return;
+            }
+
+            BindStocks(loaded, changed.Symbol);
         }
 
         private static void ShowSaveError(Exception ex)

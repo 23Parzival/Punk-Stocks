@@ -695,6 +695,51 @@ Simulated data and virtual money only.</value>
   <data name="Admin_EventQueued" xml:space="preserve">
     <value>A market event will happen on the next price update, within 10 seconds.</value>
   </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>Users</value>
+  </data>
+  <data name="Admin_Market" xml:space="preserve">
+    <value>Market</value>
+  </data>
+  <data name="Admin_Speed" xml:space="preserve">
+    <value>Simulation speed:</value>
+  </data>
+  <data name="Admin_SpeedPaused" xml:space="preserve">
+    <value>Paused</value>
+  </data>
+  <data name="Admin_SpeedNormal" xml:space="preserve">
+    <value>Normal (1 hour = 1 day)</value>
+  </data>
+  <data name="Admin_SpeedFaster" xml:space="preserve">
+    <value>{0}× faster</value>
+  </data>
+  <data name="Admin_AddStock" xml:space="preserve">
+    <value>Add stock</value>
+  </data>
+  <data name="Admin_EditStock" xml:space="preserve">
+    <value>Edit stock</value>
+  </data>
+  <data name="Stock_EditTitle" xml:space="preserve">
+    <value>Edit {0}</value>
+  </data>
+  <data name="Stock_Volatility" xml:space="preserve">
+    <value>Volatility (% per day)</value>
+  </data>
+  <data name="Stock_DividendYield" xml:space="preserve">
+    <value>Dividend yield (% per year)</value>
+  </data>
+  <data name="Stock_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Stock_SymbolInvalid" xml:space="preserve">
+    <value>Enter a symbol made of letters and numbers only.</value>
+  </data>
+  <data name="Stock_FieldsRequired" xml:space="preserve">
+    <value>Fill in the company, sector and description.</value>
+  </data>
+  <data name="Stock_SymbolTaken" xml:space="preserve">
+    <value>Another stock already uses the symbol {0}.</value>
+  </data>
   <data name="Settings_Preferences" xml:space="preserve">
     <value>Preferences</value>
   </data>
@@ -904,5 +949,38 @@ Simulated data and virtual money only.</value>
   </data>
   <data name="Tip_RemoveAlert" xml:space="preserve">
     <value>Delete the selected price alert</value>
+  </data>
+  <data name="Tip_Speed" xml:space="preserve">
+    <value>How fast prices move while the app is open. Goes back to Normal when the app restarts</value>
+  </data>
+  <data name="Tip_AddStock" xml:space="preserve">
+    <value>Add a new company to the market</value>
+  </data>
+  <data name="Tip_EditStock" xml:space="preserve">
+    <value>Change the selected stock. You can also double-click a row</value>
+  </data>
+  <data name="Tip_StockSymbol" xml:space="preserve">
+    <value>Short code of up to 10 letters and numbers, like NEON</value>
+  </data>
+  <data name="Tip_StockCompany" xml:space="preserve">
+    <value>The full company name</value>
+  </data>
+  <data name="Tip_StockSector" xml:space="preserve">
+    <value>Pick a sector or type a new one</value>
+  </data>
+  <data name="Tip_StockPrice" xml:space="preserve">
+    <value>The current share price. Changing it moves the price right away</value>
+  </data>
+  <data name="Tip_StockVolatility" xml:space="preserve">
+    <value>How much the price moves in a simulated day. Most stocks are between 1.5 and 5</value>
+  </data>
+  <data name="Tip_StockDividend" xml:space="preserve">
+    <value>Yearly dividend as a percent of the price. 0 means no dividend</value>
+  </data>
+  <data name="Tip_StockDescription" xml:space="preserve">
+    <value>What the company does, shown on the Market page</value>
+  </data>
+  <data name="Tip_StockSave" xml:space="preserve">
+    <value>Save the stock</value>
   </data>
 </root>

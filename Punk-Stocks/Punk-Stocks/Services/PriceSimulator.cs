@@ -27,6 +27,16 @@ namespace Punk_Stocks.Services
 
         private const decimal MinPrice = 0.01m;
 
+        public static readonly int[] Speeds = { 0, 1, 2, 5, 10 };
+
+        //set from the admin panel and read on the timer thread. resets to 1 when the app restarts
+        private static volatile int speed = 1;
+        public static int Speed
+        {
+            get { return speed; }
+            set { speed = value; }
+        }
+
         private readonly StockRepository stockRepository = new StockRepository();
         private readonly PriceHistoryRepository historyRepository = new PriceHistoryRepository();
         private readonly DividendService dividendService = new DividendService();
@@ -67,6 +77,14 @@ namespace Punk_Stocks.Services
         public SimulationResult Tick()
         {
             DateTime now = DateTime.Now;
+            int tickSpeed = Speed;
+
+            if (tickSpeed == 0)
+            {
+                lastEventCheck = now;
+                return new SimulationResult();
+            }
+
             bool recordHistory = now - lastHistory >= HistoryInterval;
 
             List<Stock> stocks = stockRepository.GetAll();
@@ -88,7 +106,7 @@ namespace Punk_Stocks.Services
 
             foreach (Stock stock in stocks)
             {
-                double next = Step((double)stock.CurrentPrice, (double)stock.Volatility);
+                double next = Step((double)stock.CurrentPrice, (double)stock.Volatility, tickSpeed);
                 foreach (MarketEvent marketEvent in events.Where(e => stocks[e.StockIndex] == stock))
                     next = ApplyEvent(marketEvent, stock, next);
 
@@ -134,7 +152,7 @@ namespace Punk_Stocks.Services
                 DateTime time = start + TimeSpan.FromTicks(TickInterval.Ticks * i);
 
                 foreach (Stock stock in stocks)
-                    prices[stock.StockID] = Math.Max((double)MinPrice, Step(prices[stock.StockID], (double)stock.Volatility));
+                    prices[stock.StockID] = Math.Max((double)MinPrice, Step(prices[stock.StockID], (double)stock.Volatility, 1));
 
                 while (nextEvent < events.Count && (events[nextEvent].Time <= time || i == tickCount))
                 {
@@ -172,9 +190,10 @@ namespace Punk_Stocks.Services
         }
 
         //price * e^(trend + sigma * z). trend and sigma are both from one simulated day down to one tick
-        private double Step(double price, double volatility)
+        //tickSpeed 5 makes one tick count as 5 ticks of simulated time
+        private double Step(double price, double volatility, int tickSpeed)
         {
-            double daysPerTick = TickInterval.TotalSeconds / SimulatedDay.TotalSeconds;
+            double daysPerTick = TickInterval.TotalSeconds / SimulatedDay.TotalSeconds * tickSpeed;
             double trend = Math.Log(1.0 + YearlyTrend) / TradingDaysPerYear * daysPerTick;
             double sigma = volatility * Math.Sqrt(daysPerTick);
             return price * Math.Exp(trend + sigma * NextChange());
