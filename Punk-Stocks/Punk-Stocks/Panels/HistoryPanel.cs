@@ -55,6 +55,9 @@ namespace Punk_Stocks.Panels
             toolTip.SetToolTip(typeComboBox, LanguageManager.Get("Tip_HistoryType"));
             toolTip.SetToolTip(fromDateTimePicker, LanguageManager.Get("Tip_HistoryFrom"));
             toolTip.SetToolTip(toDateTimePicker, LanguageManager.Get("Tip_HistoryTo"));
+
+            exportButton.Text = LanguageManager.Get("Export_Button");
+            toolTip.SetToolTip(exportButton, LanguageManager.Get("Tip_ExportHistory"));
         }
 
         public async void RefreshData()
@@ -100,7 +103,11 @@ namespace Punk_Stocks.Panels
             ApplyFilters();
         }
 
-        //shows only the rows that match the search
+        private void exportButton_Click(object sender, EventArgs e)
+        {
+            PanelStyle.ExportCsv(historyGrid, "punk-stocks-history.csv");
+        }
+
         private void ApplyFilters()
         {
             string search = searchTextBox.Text.Trim();

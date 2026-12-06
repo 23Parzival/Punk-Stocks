@@ -1,6 +1,9 @@
 using Punk_Stocks.Services;
 using System;
 using System.Drawing;
+using System.IO;
+using System.Linq;
+using System.Text;
 using System.Windows.Forms;
 
 namespace Punk_Stocks.Panels
@@ -36,6 +39,44 @@ namespace Punk_Stocks.Panels
             if (value < 0)
                 return LossColor;
             return ThemeManager.TextColor;
+        }
+
+        //saves the grids columns to a .csv file
+        public static void ExportCsv(DataGridView grid, string fileName)
+        {
+            if (grid.Rows.Count == 0)
+            {
+                MessageBox.Show(LanguageManager.Get("Export_Empty"), LanguageManager.Get("Export_Button"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            using (var dialog = new SaveFileDialog())
+            {
+                dialog.Filter = LanguageManager.Get("Export_Filter");
+                dialog.FileName = fileName;
+                if (dialog.ShowDialog() != DialogResult.OK)
+                    return;
+
+                var columns = grid.Columns.Cast<DataGridViewColumn>().Where(c => c.Visible).OrderBy(c => c.DisplayIndex).ToList();
+                var csv = new StringBuilder();
+                csv.AppendLine(string.Join(",", columns.Select(c => CsvValue(c.HeaderText))));
+                foreach (DataGridViewRow row in grid.Rows)
+                    csv.AppendLine(string.Join(",", columns.Select(c => CsvValue(row.Cells[c.Index].FormattedValue))));
+
+                try
+                {
+                    File.WriteAllText(dialog.FileName, csv.ToString(), new UTF8Encoding(true));
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(LanguageManager.Get("Error_Save") + "\n" + ex.Message, LanguageManager.Get("Error_Title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private static string CsvValue(object value)
+        {
+            return "\"" + Convert.ToString(value).Replace("\"", "\"\"") + "\"";
         }
 
         public static void ShowLoadError(Exception ex)

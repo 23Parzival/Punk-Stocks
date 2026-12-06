@@ -32,6 +32,7 @@ namespace Punk_Stocks.Panels
             this.titleLabel = new System.Windows.Forms.Label();
             this.toolbarPanel = new System.Windows.Forms.Panel();
             this.generateButton = new System.Windows.Forms.Button();
+            this.exportButton = new System.Windows.Forms.Button();
             this.reportTypeComboBox = new System.Windows.Forms.ComboBox();
             this.reportTypeLabel = new System.Windows.Forms.Label();
             this.gridPanel = new System.Windows.Forms.Panel();
@@ -56,6 +57,7 @@ namespace Punk_Stocks.Panels
             // 
             // toolbarPanel
             // 
+            this.toolbarPanel.Controls.Add(this.exportButton);
             this.toolbarPanel.Controls.Add(this.generateButton);
             this.toolbarPanel.Controls.Add(this.reportTypeComboBox);
             this.toolbarPanel.Controls.Add(this.reportTypeLabel);
@@ -74,6 +76,16 @@ namespace Punk_Stocks.Panels
             this.generateButton.Text = "Generate";
             this.generateButton.UseVisualStyleBackColor = true;
             this.generateButton.Click += new System.EventHandler(this.generateButton_Click);
+            // 
+            // exportButton
+            // 
+            this.exportButton.Location = new System.Drawing.Point(475, 8);
+            this.exportButton.Name = "exportButton";
+            this.exportButton.Size = new System.Drawing.Size(120, 30);
+            this.exportButton.TabIndex = 3;
+            this.exportButton.Text = "Export CSV";
+            this.exportButton.UseVisualStyleBackColor = true;
+            this.exportButton.Click += new System.EventHandler(this.exportButton_Click);
             // 
             // reportTypeComboBox
             // 
@@ -137,6 +149,7 @@ namespace Punk_Stocks.Panels
         private System.Windows.Forms.Label reportTypeLabel;
         private System.Windows.Forms.ComboBox reportTypeComboBox;
         private System.Windows.Forms.Button generateButton;
+        private System.Windows.Forms.Button exportButton;
         private System.Windows.Forms.Panel gridPanel;
         private System.Windows.Forms.DataGridView reportGrid;
         private System.Windows.Forms.ToolTip toolTip;

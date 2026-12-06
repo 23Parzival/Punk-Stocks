@@ -740,6 +740,15 @@ Solo datos simulados y dinero virtual.</value>
   <data name="Stock_SymbolTaken" xml:space="preserve">
     <value>Otra acción ya usa el símbolo {0}.</value>
   </data>
+  <data name="Export_Button" xml:space="preserve">
+    <value>Exportar CSV</value>
+  </data>
+  <data name="Export_Filter" xml:space="preserve">
+    <value>Archivos CSV (*.csv)|*.csv</value>
+  </data>
+  <data name="Export_Empty" xml:space="preserve">
+    <value>Todavía no hay nada que exportar.</value>
+  </data>
   <data name="Settings_Preferences" xml:space="preserve">
     <value>Preferencias</value>
   </data>
@@ -982,5 +991,11 @@ Solo datos simulados y dinero virtual.</value>
   </data>
   <data name="Tip_StockSave" xml:space="preserve">
     <value>Guardar la acción</value>
+  </data>
+  <data name="Tip_ExportReport" xml:space="preserve">
+    <value>Guardar este informe en un archivo CSV que se puede abrir en Excel</value>
+  </data>
+  <data name="Tip_ExportHistory" xml:space="preserve">
+    <value>Guardar las filas mostradas, con tus filtros, en un archivo CSV que se puede abrir en Excel</value>
   </data>
 </root>

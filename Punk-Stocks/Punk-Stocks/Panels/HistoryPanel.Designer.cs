@@ -42,6 +42,7 @@ namespace Punk_Stocks.Panels
             this.fromDateTimePicker = new System.Windows.Forms.DateTimePicker();
             this.toLabel = new System.Windows.Forms.Label();
             this.toDateTimePicker = new System.Windows.Forms.DateTimePicker();
+            this.exportButton = new System.Windows.Forms.Button();
             this.gridPanel = new System.Windows.Forms.Panel();
             this.historyGrid = new System.Windows.Forms.DataGridView();
             this.dateColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -78,6 +79,7 @@ namespace Punk_Stocks.Panels
             this.filterPanel.Controls.Add(this.fromDateTimePicker);
             this.filterPanel.Controls.Add(this.toLabel);
             this.filterPanel.Controls.Add(this.toDateTimePicker);
+            this.filterPanel.Controls.Add(this.exportButton);
             this.filterPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.filterPanel.Location = new System.Drawing.Point(0, 60);
             this.filterPanel.Name = "filterPanel";
@@ -165,6 +167,17 @@ namespace Punk_Stocks.Panels
             this.toDateTimePicker.Size = new System.Drawing.Size(110, 20);
             this.toDateTimePicker.TabIndex = 7;
             this.toDateTimePicker.ValueChanged += new System.EventHandler(this.filter_Changed);
+            // 
+            // exportButton
+            // 
+            this.exportButton.Location = new System.Drawing.Point(715, 0);
+            this.exportButton.Margin = new System.Windows.Forms.Padding(20, 0, 3, 0);
+            this.exportButton.Name = "exportButton";
+            this.exportButton.Size = new System.Drawing.Size(100, 26);
+            this.exportButton.TabIndex = 8;
+            this.exportButton.Text = "Export CSV";
+            this.exportButton.UseVisualStyleBackColor = true;
+            this.exportButton.Click += new System.EventHandler(this.exportButton_Click);
             //
             // gridPanel
             //
@@ -263,6 +276,7 @@ namespace Punk_Stocks.Panels
         private System.Windows.Forms.DateTimePicker fromDateTimePicker;
         private System.Windows.Forms.Label toLabel;
         private System.Windows.Forms.DateTimePicker toDateTimePicker;
+        private System.Windows.Forms.Button exportButton;
         private System.Windows.Forms.Panel gridPanel;
         private System.Windows.Forms.DataGridView historyGrid;
         private System.Windows.Forms.DataGridViewTextBoxColumn dateColumn;

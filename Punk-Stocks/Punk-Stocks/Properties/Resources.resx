@@ -740,6 +740,15 @@ Simulated data and virtual money only.</value>
   <data name="Stock_SymbolTaken" xml:space="preserve">
     <value>Another stock already uses the symbol {0}.</value>
   </data>
+  <data name="Export_Button" xml:space="preserve">
+    <value>Export CSV</value>
+  </data>
+  <data name="Export_Filter" xml:space="preserve">
+    <value>CSV files (*.csv)|*.csv</value>
+  </data>
+  <data name="Export_Empty" xml:space="preserve">
+    <value>There is nothing to export yet.</value>
+  </data>
   <data name="Settings_Preferences" xml:space="preserve">
     <value>Preferences</value>
   </data>
@@ -982,5 +991,11 @@ Simulated data and virtual money only.</value>
   </data>
   <data name="Tip_StockSave" xml:space="preserve">
     <value>Save the stock</value>
+  </data>
+  <data name="Tip_ExportReport" xml:space="preserve">
+    <value>Save this report as a CSV file you can open in Excel</value>
+  </data>
+  <data name="Tip_ExportHistory" xml:space="preserve">
+    <value>Save the rows shown, with your filters, as a CSV file you can open in Excel</value>
   </data>
 </root>

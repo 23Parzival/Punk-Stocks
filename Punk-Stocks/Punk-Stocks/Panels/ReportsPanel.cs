@@ -70,6 +70,9 @@ namespace Punk_Stocks.Panels
 
             toolTip.SetToolTip(reportTypeComboBox, LanguageManager.Get("Tip_ReportType"));
             toolTip.SetToolTip(generateButton, LanguageManager.Get("Tip_Generate"));
+
+            exportButton.Text = LanguageManager.Get("Export_Button");
+            toolTip.SetToolTip(exportButton, LanguageManager.Get("Tip_ExportReport"));
         }
 
         public void RefreshData()
@@ -111,6 +114,11 @@ namespace Punk_Stocks.Panels
 
             reportGrid.DataSource = rows;
             SetupColumns();
+        }
+
+        private void exportButton_Click(object sender, EventArgs e)
+        {
+            PanelStyle.ExportCsv(reportGrid, "punk-stocks-report.csv");
         }
 
         private object BuildReport(int report, int userId)
