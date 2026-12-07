@@ -291,6 +291,12 @@
   <data name="Status_Cash" xml:space="preserve">
     <value>Cash: {0}</value>
   </data>
+  <data name="Status_MarketRunning" xml:space="preserve">
+    <value>● Market: Running x{0}</value>
+  </data>
+  <data name="Status_MarketPaused" xml:space="preserve">
+    <value>● Market: Paused</value>
+  </data>
   <data name="About_Title" xml:space="preserve">
     <value>About Punk-Stocks</value>
   </data>
@@ -503,6 +509,9 @@ Made by Julien P-H.</value>
   </data>
   <data name="Column_Cash" xml:space="preserve">
     <value>Cash</value>
+  </data>
+  <data name="Column_Username" xml:space="preserve">
+    <value>Username</value>
   </data>
   <data name="Column_IsAdmin" xml:space="preserve">
     <value>Admin</value>

@@ -291,6 +291,12 @@
   <data name="Status_Cash" xml:space="preserve">
     <value>Liquidités : {0}</value>
   </data>
+  <data name="Status_MarketRunning" xml:space="preserve">
+    <value>● Marché : en marche x{0}</value>
+  </data>
+  <data name="Status_MarketPaused" xml:space="preserve">
+    <value>● Marché : en pause</value>
+  </data>
   <data name="About_Title" xml:space="preserve">
     <value>À propos de Punk-Stocks</value>
   </data>
@@ -503,6 +509,9 @@ Créé par Julien P-H.</value>
   </data>
   <data name="Column_Cash" xml:space="preserve">
     <value>Liquidités</value>
+  </data>
+  <data name="Column_Username" xml:space="preserve">
+    <value>Nom d'utilisateur</value>
   </data>
   <data name="Column_IsAdmin" xml:space="preserve">
     <value>Admin</value>

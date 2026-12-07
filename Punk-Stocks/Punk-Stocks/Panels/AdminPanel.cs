@@ -38,7 +38,7 @@ namespace Punk_Stocks.Panels
             deleteUserButton.Text = LanguageManager.Get("Admin_DeleteUser");
 
             idColumn.HeaderText = LanguageManager.Get("Column_ID");
-            usernameColumn.HeaderText = LanguageManager.Get("Common_Username");
+            usernameColumn.HeaderText = LanguageManager.Get("Column_Username");
             cashColumn.HeaderText = LanguageManager.Get("Column_Cash");
             adminColumn.HeaderText = LanguageManager.Get("Column_IsAdmin");
             createdColumn.HeaderText = LanguageManager.Get("Column_CreatedAt");
@@ -267,6 +267,10 @@ namespace Punk_Stocks.Panels
 
             PriceSimulator.Speed = PriceSimulator.Speeds[speedComboBox.SelectedIndex];
             UpdateEventButton();
+
+            MainForm mainForm = FindForm() as MainForm;
+            if (mainForm != null)
+                mainForm.RefreshStatusBar();
         }
 
         private void marketEventButton_Click(object sender, EventArgs e)

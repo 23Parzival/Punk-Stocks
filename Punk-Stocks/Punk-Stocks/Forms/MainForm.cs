@@ -168,6 +168,10 @@ namespace Punk_Stocks.Forms
 
             userStatusLabel.Text = LanguageManager.Format("Status_User", user.Username);
             cashStatusLabel.Text = LanguageManager.Format("Status_Cash", user.CashBalance.ToString("C2"));
+
+            int speed = PriceSimulator.Speed;
+            marketStatusLabel.Text = speed == 0 ? LanguageManager.Get("Status_MarketPaused") : LanguageManager.Format("Status_MarketRunning", speed);
+            marketStatusLabel.ForeColor = speed == 0 ? Color.DarkOrange : Color.SeaGreen;
         }
 
         private void SessionManager_CashChanged(object sender, EventArgs e)

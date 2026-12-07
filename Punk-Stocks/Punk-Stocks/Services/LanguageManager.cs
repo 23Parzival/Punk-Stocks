@@ -56,6 +56,18 @@ namespace Punk_Stocks.Services
 
             CultureInfo.DefaultThreadCurrentCulture = culture;
             CultureInfo.DefaultThreadCurrentUICulture = culture;
+            SetThreadCulture();
+
+            SynchronizationContext uiContext = SynchronizationContext.Current;
+            if (uiContext != null)
+            {
+                using (ExecutionContext.SuppressFlow())
+                    uiContext.Post(state => SetThreadCulture(), null);
+            }
+        }
+
+        private static void SetThreadCulture()
+        {
             Thread.CurrentThread.CurrentCulture = culture;
             Thread.CurrentThread.CurrentUICulture = culture;
         }
