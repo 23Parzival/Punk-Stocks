@@ -297,7 +297,8 @@
   <data name="About_Message" xml:space="preserve">
     <value>Punk-Stocks v1.0
 Un simulateur boursier pour les nouveaux investisseurs.
-Données simulées et argent virtuel seulement.</value>
+Données simulées et argent virtuel seulement.
+Créé par Julien P-H.</value>
   </data>
   <data name="Dashboard_Cash" xml:space="preserve">
     <value>Liquidités</value>
@@ -358,6 +359,9 @@ Données simulées et argent virtuel seulement.</value>
   </data>
   <data name="Market_Sector" xml:space="preserve">
     <value>Secteur :</value>
+  </data>
+  <data name="Market_DoubleClickHint" xml:space="preserve">
+    <value>Double-cliquez sur une action pour voir son historique.</value>
   </data>
   <data name="Market_Quantity" xml:space="preserve">
     <value>Quantité :</value>
@@ -748,6 +752,16 @@ Données simulées et argent virtuel seulement.</value>
   </data>
   <data name="Export_Empty" xml:space="preserve">
     <value>Il n'y a rien à exporter pour l'instant.</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Info_Title" xml:space="preserve">
+    <value>Détails de l'action</value>
+  </data>
+  <data name="Info_Stats" xml:space="preserve">
+    <value>Secteur : {0}     Prix : {1}     Volatilité : {2} par jour     Rendement du dividende : {3} par année
+30 derniers jours :     Bas {4}     Haut {5}     Variation {6}</value>
   </data>
   <data name="Settings_Preferences" xml:space="preserve">
     <value>Préférences</value>

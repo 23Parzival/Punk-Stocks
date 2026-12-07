@@ -4,7 +4,7 @@ CREATE TABLE Users (
     PasswordHash NVARCHAR(100) NOT NULL,
     CashBalance DECIMAL(18,2) NOT NULL DEFAULT 0,
     Theme INT NOT NULL DEFAULT 0, -- 0 = Light, 1 = Dark
-    Language INT NOT NULL DEFAULT 0, -- 0 = English, 1 = French
+    Language INT NOT NULL DEFAULT 0, -- 0 = English, 1 = French, 2 = Spanish
     IsAdmin BIT NOT NULL DEFAULT 0,
     CreatedAt DATETIME2 NOT NULL DEFAULT GETDATE(),
     StartingCash DECIMAL(18,2) NOT NULL DEFAULT 0

@@ -38,6 +38,7 @@ namespace Punk_Stocks.Panels
             this.searchTextBox = new System.Windows.Forms.TextBox();
             this.sectorLabel = new System.Windows.Forms.Label();
             this.sectorComboBox = new System.Windows.Forms.ComboBox();
+            this.hintLabel = new System.Windows.Forms.Label();
             this.gridPanel = new System.Windows.Forms.Panel();
             this.stocksGrid = new System.Windows.Forms.DataGridView();
             this.idColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -85,6 +86,7 @@ namespace Punk_Stocks.Panels
             this.filterPanel.Controls.Add(this.searchTextBox);
             this.filterPanel.Controls.Add(this.sectorLabel);
             this.filterPanel.Controls.Add(this.sectorComboBox);
+            this.filterPanel.Controls.Add(this.hintLabel);
             this.filterPanel.Dock = System.Windows.Forms.DockStyle.Top;
             this.filterPanel.Location = new System.Drawing.Point(0, 60);
             this.filterPanel.Name = "filterPanel";
@@ -131,6 +133,17 @@ namespace Punk_Stocks.Panels
             this.sectorComboBox.TabIndex = 3;
             this.sectorComboBox.SelectedIndexChanged += new System.EventHandler(this.sectorComboBox_SelectedIndexChanged);
             // 
+            // hintLabel
+            // 
+            this.hintLabel.AutoSize = true;
+            this.hintLabel.ForeColor = System.Drawing.Color.DimGray;
+            this.hintLabel.Location = new System.Drawing.Point(538, 7);
+            this.hintLabel.Margin = new System.Windows.Forms.Padding(20, 7, 3, 0);
+            this.hintLabel.Name = "hintLabel";
+            this.hintLabel.Size = new System.Drawing.Size(260, 13);
+            this.hintLabel.TabIndex = 4;
+            this.hintLabel.Text = "Double click any stock to see stock-specific history.";
+            // 
             // gridPanel
             // 
             this.gridPanel.Controls.Add(this.stocksGrid);
@@ -157,6 +170,7 @@ namespace Punk_Stocks.Panels
             this.stocksGrid.Name = "stocksGrid";
             this.stocksGrid.Size = new System.Drawing.Size(870, 409);
             this.stocksGrid.TabIndex = 0;
+            this.stocksGrid.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.stocksGrid_CellDoubleClick);
             this.stocksGrid.SelectionChanged += new System.EventHandler(this.stocksGrid_SelectionChanged);
             // 
             // idColumn
@@ -378,6 +392,7 @@ namespace Punk_Stocks.Panels
         private System.Windows.Forms.TextBox searchTextBox;
         private System.Windows.Forms.Label sectorLabel;
         private System.Windows.Forms.ComboBox sectorComboBox;
+        private System.Windows.Forms.Label hintLabel;
         private System.Windows.Forms.Panel gridPanel;
         private System.Windows.Forms.DataGridView stocksGrid;
         private System.Windows.Forms.DataGridViewTextBoxColumn idColumn;

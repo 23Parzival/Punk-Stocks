@@ -297,7 +297,8 @@
   <data name="About_Message" xml:space="preserve">
     <value>Punk-Stocks v1.0
 Un simulador de bolsa para nuevos inversores.
-Solo datos simulados y dinero virtual.</value>
+Solo datos simulados y dinero virtual.
+Creado por Julien P-H.</value>
   </data>
   <data name="Dashboard_Cash" xml:space="preserve">
     <value>Efectivo</value>
@@ -358,6 +359,9 @@ Solo datos simulados y dinero virtual.</value>
   </data>
   <data name="Market_Sector" xml:space="preserve">
     <value>Sector:</value>
+  </data>
+  <data name="Market_DoubleClickHint" xml:space="preserve">
+    <value>Haz doble clic en una acción para ver su historial.</value>
   </data>
   <data name="Market_Quantity" xml:space="preserve">
     <value>Cantidad:</value>
@@ -748,6 +752,16 @@ Solo datos simulados y dinero virtual.</value>
   </data>
   <data name="Export_Empty" xml:space="preserve">
     <value>Todavía no hay nada que exportar.</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="Info_Title" xml:space="preserve">
+    <value>Detalles de la acción</value>
+  </data>
+  <data name="Info_Stats" xml:space="preserve">
+    <value>Sector: {0}     Precio: {1}     Volatilidad: {2} por día     Rentabilidad por dividendo: {3} por año
+Últimos 30 días:     Mínimo {4}     Máximo {5}     Variación {6}</value>
   </data>
   <data name="Settings_Preferences" xml:space="preserve">
     <value>Preferencias</value>

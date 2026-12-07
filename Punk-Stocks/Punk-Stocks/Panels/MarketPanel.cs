@@ -15,6 +15,7 @@ namespace Punk_Stocks.Panels
         private readonly StockRepository stockRepository = new StockRepository();
         private readonly WatchlistRepository watchlistRepository = new WatchlistRepository();
         private readonly AlertRepository alertRepository = new AlertRepository();
+        private readonly PriceHistoryRepository historyRepository = new PriceHistoryRepository();
         private readonly TradeService tradeService = new TradeService();
 
         private List<Stock> stocks = new List<Stock>();
@@ -33,6 +34,7 @@ namespace Punk_Stocks.Panels
             titleLabel.Text = LanguageManager.Get("Nav_Market");
             searchLabel.Text = LanguageManager.Get("Market_Search");
             sectorLabel.Text = LanguageManager.Get("Market_Sector");
+            hintLabel.Text = LanguageManager.Get("Market_DoubleClickHint");
             quantityLabel.Text = LanguageManager.Get("Market_Quantity");
             buyButton.Text = LanguageManager.Get("Market_Buy");
             sellButton.Text = LanguageManager.Get("Market_Sell");
@@ -146,6 +148,28 @@ namespace Punk_Stocks.Panels
 
             int stockId = (int)stocksGrid.CurrentRow.Cells[idColumn.Index].Value;
             return stocks.FirstOrDefault(s => s.StockID == stockId);
+        }
+
+        //double-click a stock to see its details and price chart
+        private async void stocksGrid_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            Stock stock = SelectedStock();
+            if (e.RowIndex < 0 || stock == null)
+                return;
+
+            List<PriceHistory> history;
+            try
+            {
+                history = await Task.Run(() => historyRepository.GetSince(new List<int> { stock.StockID }, DateTime.Now.AddDays(-30)));
+            }
+            catch (Exception ex)
+            {
+                PanelStyle.ShowLoadError(ex);
+                return;
+            }
+
+            using (var form = new StockInfoForm(stock, history))
+                form.ShowDialog(this);
         }
 
         private void UpdateSelection()

@@ -63,7 +63,8 @@ namespace Punk_Stocks.Properties {
         /// <summary>
         ///   Looks up a localized string similar to Punk-Stocks v1.0
         ///A stock market simulator for new investors.
-        ///Simulated data and virtual money only..
+        ///Simulated data and virtual money only.
+        ///Made by Julien P-H..
         /// </summary>
         internal static string About_Message {
             get {
@@ -77,6 +78,15 @@ namespace Punk_Stocks.Properties {
         internal static string About_Title {
             get {
                 return ResourceManager.GetString("About_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add stock.
+        /// </summary>
+        internal static string Admin_AddStock {
+            get {
+                return ResourceManager.GetString("Admin_AddStock", resourceCulture);
             }
         }
         
@@ -126,6 +136,33 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Edit stock.
+        /// </summary>
+        internal static string Admin_EditStock {
+            get {
+                return ResourceManager.GetString("Admin_EditStock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A market event will happen on the next price update, within 10 seconds..
+        /// </summary>
+        internal static string Admin_EventQueued {
+            get {
+                return ResourceManager.GetString("Admin_EventQueued", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Market.
+        /// </summary>
+        internal static string Admin_Market {
+            get {
+                return ResourceManager.GetString("Admin_Market", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reset account.
         /// </summary>
         internal static string Admin_ResetCash {
@@ -140,6 +177,159 @@ namespace Punk_Stocks.Properties {
         internal static string Admin_ResetDone {
             get {
                 return ResourceManager.GetString("Admin_ResetDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simulation speed:.
+        /// </summary>
+        internal static string Admin_Speed {
+            get {
+                return ResourceManager.GetString("Admin_Speed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0}× faster.
+        /// </summary>
+        internal static string Admin_SpeedFaster {
+            get {
+                return ResourceManager.GetString("Admin_SpeedFaster", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Normal (1 hour = 1 day).
+        /// </summary>
+        internal static string Admin_SpeedNormal {
+            get {
+                return ResourceManager.GetString("Admin_SpeedNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Paused.
+        /// </summary>
+        internal static string Admin_SpeedPaused {
+            get {
+                return ResourceManager.GetString("Admin_SpeedPaused", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trigger market event.
+        /// </summary>
+        internal static string Admin_TriggerEvent {
+            get {
+                return ResourceManager.GetString("Admin_TriggerEvent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Users.
+        /// </summary>
+        internal static string Admin_Users {
+            get {
+                return ResourceManager.GetString("Admin_Users", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Above.
+        /// </summary>
+        internal static string Alert_Above {
+            get {
+                return ResourceManager.GetString("Alert_Above", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is already at or above {1}..
+        /// </summary>
+        internal static string Alert_AlreadyAbove {
+            get {
+                return ResourceManager.GetString("Alert_AlreadyAbove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is already at or below {1}..
+        /// </summary>
+        internal static string Alert_AlreadyBelow {
+            get {
+                return ResourceManager.GetString("Alert_AlreadyBelow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Below.
+        /// </summary>
+        internal static string Alert_Below {
+            get {
+                return ResourceManager.GetString("Alert_Below", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Current price: {0}.
+        /// </summary>
+        internal static string Alert_CurrentPrice {
+            get {
+                return ResourceManager.GetString("Alert_CurrentPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alert me when {0} goes:.
+        /// </summary>
+        internal static string Alert_Prompt {
+            get {
+                return ResourceManager.GetString("Alert_Prompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Price alert.
+        /// </summary>
+        internal static string Alert_Title {
+            get {
+                return ResourceManager.GetString("Alert_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Triggered.
+        /// </summary>
+        internal static string Alert_Triggered {
+            get {
+                return ResourceManager.GetString("Alert_Triggered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Waiting.
+        /// </summary>
+        internal static string Alert_Waiting {
+            get {
+                return ResourceManager.GetString("Alert_Waiting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} went above {1} (now {2}).
+        /// </summary>
+        internal static string Alert_WentAbove {
+            get {
+                return ResourceManager.GetString("Alert_WentAbove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} went below {1} (now {2}).
+        /// </summary>
+        internal static string Alert_WentBelow {
+            get {
+                return ResourceManager.GetString("Alert_WentBelow", resourceCulture);
             }
         }
         
@@ -189,6 +379,15 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Bought.
+        /// </summary>
+        internal static string Column_Bought {
+            get {
+                return ResourceManager.GetString("Column_Bought", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Cash.
         /// </summary>
         internal static string Column_Cash {
@@ -207,6 +406,15 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Condition.
+        /// </summary>
+        internal static string Column_Condition {
+            get {
+                return ResourceManager.GetString("Column_Condition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Created.
         /// </summary>
         internal static string Column_CreatedAt {
@@ -221,6 +429,15 @@ namespace Punk_Stocks.Properties {
         internal static string Column_Date {
             get {
                 return ResourceManager.GetString("Column_Date", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dividends.
+        /// </summary>
+        internal static string Column_Dividends {
+            get {
+                return ResourceManager.GetString("Column_Dividends", resourceCulture);
             }
         }
         
@@ -257,6 +474,24 @@ namespace Punk_Stocks.Properties {
         internal static string Column_MarketValue {
             get {
                 return ResourceManager.GetString("Column_MarketValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Month.
+        /// </summary>
+        internal static string Column_Month {
+            get {
+                return ResourceManager.GetString("Column_Month", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Net cash flow.
+        /// </summary>
+        internal static string Column_NetCash {
+            get {
+                return ResourceManager.GetString("Column_NetCash", resourceCulture);
             }
         }
         
@@ -306,6 +541,24 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sold.
+        /// </summary>
+        internal static string Column_Sold {
+            get {
+                return ResourceManager.GetString("Column_Sold", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        internal static string Column_Status {
+            get {
+                return ResourceManager.GetString("Column_Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Stocks.
         /// </summary>
         internal static string Column_Stocks {
@@ -324,11 +577,29 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Target.
+        /// </summary>
+        internal static string Column_Target {
+            get {
+                return ResourceManager.GetString("Column_Target", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Total.
         /// </summary>
         internal static string Column_Total {
             get {
                 return ResourceManager.GetString("Column_Total", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trades.
+        /// </summary>
+        internal static string Column_Trades {
+            get {
+                return ResourceManager.GetString("Column_Trades", resourceCulture);
             }
         }
         
@@ -365,6 +636,33 @@ namespace Punk_Stocks.Properties {
         internal static string Column_Weight {
             get {
                 return ResourceManager.GetString("Column_Weight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Cancel.
+        /// </summary>
+        internal static string Common_Cancel {
+            get {
+                return ResourceManager.GetString("Common_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close.
+        /// </summary>
+        internal static string Common_Close {
+            get {
+                return ResourceManager.GetString("Common_Close", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to OK.
+        /// </summary>
+        internal static string Common_OK {
+            get {
+                return ResourceManager.GetString("Common_OK", resourceCulture);
             }
         }
         
@@ -495,6 +793,15 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Daily gain/loss.
+        /// </summary>
+        internal static string Dashboard_Daily {
+            get {
+                return ResourceManager.GetString("Dashboard_Daily", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Holdings value.
         /// </summary>
         internal static string Dashboard_HoldingsValue {
@@ -509,6 +816,15 @@ namespace Punk_Stocks.Properties {
         internal static string Dashboard_NetWorth {
             get {
                 return ResourceManager.GetString("Dashboard_NetWorth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Performance (last 24 hours).
+        /// </summary>
+        internal static string Dashboard_Performance {
+            get {
+                return ResourceManager.GetString("Dashboard_Performance", resourceCulture);
             }
         }
         
@@ -558,11 +874,480 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} misses earnings expectations.
+        /// </summary>
+        internal static string Event_Bad1 {
+            get {
+                return ResourceManager.GetString("Event_Bad1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} recalls one of its products.
+        /// </summary>
+        internal static string Event_Bad2 {
+            get {
+                return ResourceManager.GetString("Event_Bad2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is under investigation by regulators.
+        /// </summary>
+        internal static string Event_Bad3 {
+            get {
+                return ResourceManager.GetString("Event_Bad3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} beats earnings expectations.
+        /// </summary>
+        internal static string Event_Good1 {
+            get {
+                return ResourceManager.GetString("Event_Good1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} signs a major new contract.
+        /// </summary>
+        internal static string Event_Good2 {
+            get {
+                return ResourceManager.GetString("Event_Good2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} gets approval for its new product.
+        /// </summary>
+        internal static string Event_Good3 {
+            get {
+                return ResourceManager.GetString("Event_Good3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Market news.
+        /// </summary>
+        internal static string Event_Title {
+            get {
+                return ResourceManager.GetString("Event_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export CSV.
+        /// </summary>
+        internal static string Export_Button {
+            get {
+                return ResourceManager.GetString("Export_Button", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There is nothing to export yet..
+        /// </summary>
+        internal static string Export_Empty {
+            get {
+                return ResourceManager.GetString("Export_Empty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to CSV files (*.csv)|*.csv.
+        /// </summary>
+        internal static string Export_Filter {
+            get {
+                return ResourceManager.GetString("Export_Filter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The average price you paid for each share of a holding. If you buy 10 shares at $10 and 10 more at $20, your average cost is $15. Selling does not change it..
+        /// </summary>
+        internal static string Glossary_AvgCost_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_AvgCost_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Average cost.
+        /// </summary>
+        internal static string Glossary_AvgCost_Term {
+            get {
+                return ResourceManager.GetString("Glossary_AvgCost_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spending cash to get shares of a stock at its current price. You need enough cash to pay for all the shares at once..
+        /// </summary>
+        internal static string Glossary_Buy_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Buy_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buy.
+        /// </summary>
+        internal static string Glossary_Buy_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Buy_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Spreading your money across many stocks and sectors instead of putting it all in one. If one stock falls, the others can soften the loss..
+        /// </summary>
+        internal static string Glossary_Diversification_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Diversification_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diversification.
+        /// </summary>
+        internal static string Glossary_Diversification_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Diversification_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Money a company pays to the people who own its shares, usually a few times a year. You receive it as cash just for holding the stock..
+        /// </summary>
+        internal static string Glossary_Dividend_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Dividend_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dividend.
+        /// </summary>
+        internal static string Glossary_Dividend_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Dividend_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How much a stock pays in dividends each year, as a percentage of its price. A $100 stock with a 3% yield pays about $3 per share per year..
+        /// </summary>
+        internal static string Glossary_DividendYield_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_DividendYield_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dividend yield.
+        /// </summary>
+        internal static string Glossary_DividendYield_Term {
+            get {
+                return ResourceManager.GetString("Glossary_DividendYield_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A stock you currently own, with how many shares you have. When you sell all of your shares, the holding disappears from the Holdings page..
+        /// </summary>
+        internal static string Glossary_Holding_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Holding_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Holding.
+        /// </summary>
+        internal static string Glossary_Holding_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Holding_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What a holding is worth right now: the number of shares times the current price. It changes every time the price moves..
+        /// </summary>
+        internal static string Glossary_MarketValue_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_MarketValue_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Market value.
+        /// </summary>
+        internal static string Glossary_MarketValue_Term {
+            get {
+                return ResourceManager.GetString("Glossary_MarketValue_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No terms match your search..
+        /// </summary>
+        internal static string Glossary_NoResults {
+            get {
+                return ResourceManager.GetString("Glossary_NoResults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Everything you own in the app: your cash plus all of your holdings. The Dashboard and the Portfolio report show how it is doing..
+        /// </summary>
+        internal static string Glossary_Portfolio_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Portfolio_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Portfolio.
+        /// </summary>
+        internal static string Glossary_Portfolio_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Portfolio_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How much money you made or lost. For a holding it is the market value minus what you paid (shares times average cost). Green means a gain, red means a loss..
+        /// </summary>
+        internal static string Glossary_Profit_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Profit_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profit / loss.
+        /// </summary>
+        internal static string Glossary_Profit_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Profit_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profit or loss you have locked in by selling shares. It is the sell price minus your average cost, times the number of shares sold. It no longer changes with the price..
+        /// </summary>
+        internal static string Glossary_Realized_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Realized_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Realized profit.
+        /// </summary>
+        internal static string Glossary_Realized_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Realized_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search.
         /// </summary>
         internal static string Glossary_Search {
             get {
                 return ResourceManager.GetString("Glossary_Search", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The part of the economy a company belongs to, like Technology, Energy or Health. You can filter the Market by sector, and the Sectors report shows how your money is spread across them..
+        /// </summary>
+        internal static string Glossary_Sector_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Sector_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sector.
+        /// </summary>
+        internal static string Glossary_Sector_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Sector_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Trading shares of a stock back for cash at its current price. You can only sell shares you own. Selling turns unrealized profit into realized profit..
+        /// </summary>
+        internal static string Glossary_Sell_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Sell_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sell.
+        /// </summary>
+        internal static string Glossary_Sell_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Sell_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to One unit of a stock. Buying 10 shares means you own 10 units of that company&apos;s stock, and your money goes up or down 10 times as much as the price does..
+        /// </summary>
+        internal static string Glossary_Share_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Share_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Share.
+        /// </summary>
+        internal static string Glossary_Share_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Share_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A small piece of ownership in a company. Each stock in the Market has a symbol (like a short nickname), a sector and a price that changes over time..
+        /// </summary>
+        internal static string Glossary_Stock_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Stock_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stock.
+        /// </summary>
+        internal static string Glossary_Stock_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Stock_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Profit or loss on shares you still own. It is only &quot;on paper&quot;: it keeps changing with the price until you sell..
+        /// </summary>
+        internal static string Glossary_Unrealized_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Unrealized_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unrealized profit.
+        /// </summary>
+        internal static string Glossary_Unrealized_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Unrealized_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How much a stock&apos;s price tends to jump around. A highly volatile stock can rise or fall a lot in a short time; a low volatility stock moves slowly. More volatility means more risk, but also more chance of a big gain..
+        /// </summary>
+        internal static string Glossary_Volatility_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Volatility_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Volatility.
+        /// </summary>
+        internal static string Glossary_Volatility_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Volatility_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A list of stocks you want to keep an eye on without buying them. Add a stock from the Market page and follow its price on the Watchlist page..
+        /// </summary>
+        internal static string Glossary_Watchlist_Definition {
+            get {
+                return ResourceManager.GetString("Glossary_Watchlist_Definition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Watchlist.
+        /// </summary>
+        internal static string Glossary_Watchlist_Term {
+            get {
+                return ResourceManager.GetString("Glossary_Watchlist_Term", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All types.
+        /// </summary>
+        internal static string History_AllTypes {
+            get {
+                return ResourceManager.GetString("History_AllTypes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dividend.
+        /// </summary>
+        internal static string History_Dividend {
+            get {
+                return ResourceManager.GetString("History_Dividend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to From:.
+        /// </summary>
+        internal static string History_From {
+            get {
+                return ResourceManager.GetString("History_From", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To:.
+        /// </summary>
+        internal static string History_To {
+            get {
+                return ResourceManager.GetString("History_To", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type:.
+        /// </summary>
+        internal static string History_Type {
+            get {
+                return ResourceManager.GetString("History_Type", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sector: {0}     Price: {1}     Volatility: {2} per day     Dividend yield: {3} per year
+        ///Last 30 days:     Low {4}     High {5}     Change {6}.
+        /// </summary>
+        internal static string Info_Stats {
+            get {
+                return ResourceManager.GetString("Info_Stats", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stock details.
+        /// </summary>
+        internal static string Info_Title {
+            get {
+                return ResourceManager.GetString("Info_Title", resourceCulture);
             }
         }
         
@@ -639,6 +1424,24 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add alert.
+        /// </summary>
+        internal static string Market_AddAlert {
+            get {
+                return ResourceManager.GetString("Market_AddAlert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alert added for {0}. You can see it on the Watchlist page..
+        /// </summary>
+        internal static string Market_AlertAdded {
+            get {
+                return ResourceManager.GetString("Market_AlertAdded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to All sectors.
         /// </summary>
         internal static string Market_AllSectors {
@@ -653,6 +1456,33 @@ namespace Punk_Stocks.Properties {
         internal static string Market_Buy {
             get {
                 return ResourceManager.GetString("Market_Buy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buy {0} shares of {1} at {2} each, for about {3}?.
+        /// </summary>
+        internal static string Market_ConfirmBuy {
+            get {
+                return ResourceManager.GetString("Market_ConfirmBuy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sell {0} shares of {1} at {2} each, for about {3}?.
+        /// </summary>
+        internal static string Market_ConfirmSell {
+            get {
+                return ResourceManager.GetString("Market_ConfirmSell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Double click any stock to see stock-specific history..
+        /// </summary>
+        internal static string Market_DoubleClickHint {
+            get {
+                return ResourceManager.GetString("Market_DoubleClickHint", resourceCulture);
             }
         }
         
@@ -936,6 +1766,15 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Monthly summary.
+        /// </summary>
+        internal static string Reports_Monthly {
+            get {
+                return ResourceManager.GetString("Reports_Monthly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Portfolio summary.
         /// </summary>
         internal static string Reports_Portfolio {
@@ -1017,11 +1856,29 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dark.
+        /// </summary>
+        internal static string Settings_DarkTheme {
+            get {
+                return ResourceManager.GetString("Settings_DarkTheme", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Language.
         /// </summary>
         internal static string Settings_Language {
             get {
                 return ResourceManager.GetString("Settings_Language", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        internal static string Settings_LightTheme {
+            get {
+                return ResourceManager.GetString("Settings_LightTheme", resourceCulture);
             }
         }
         
@@ -1094,6 +1951,636 @@ namespace Punk_Stocks.Properties {
         internal static string Status_User {
             get {
                 return ResourceManager.GetString("Status_User", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Description.
+        /// </summary>
+        internal static string Stock_Description {
+            get {
+                return ResourceManager.GetString("Stock_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dividend yield (% per year).
+        /// </summary>
+        internal static string Stock_DividendYield {
+            get {
+                return ResourceManager.GetString("Stock_DividendYield", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Edit {0}.
+        /// </summary>
+        internal static string Stock_EditTitle {
+            get {
+                return ResourceManager.GetString("Stock_EditTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fill in the company, sector and description..
+        /// </summary>
+        internal static string Stock_FieldsRequired {
+            get {
+                return ResourceManager.GetString("Stock_FieldsRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enter a symbol made of letters and numbers only..
+        /// </summary>
+        internal static string Stock_SymbolInvalid {
+            get {
+                return ResourceManager.GetString("Stock_SymbolInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Another stock already uses the symbol {0}..
+        /// </summary>
+        internal static string Stock_SymbolTaken {
+            get {
+                return ResourceManager.GetString("Stock_SymbolTaken", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Volatility (% per day).
+        /// </summary>
+        internal static string Stock_Volatility {
+            get {
+                return ResourceManager.GetString("Stock_Volatility", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Get a message when the selected stock reaches a price.
+        /// </summary>
+        internal static string Tip_AddAlert {
+            get {
+                return ResourceManager.GetString("Tip_AddAlert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add a new company to the market.
+        /// </summary>
+        internal static string Tip_AddStock {
+            get {
+                return ResourceManager.GetString("Tip_AddStock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Manage users and the market.
+        /// </summary>
+        internal static string Tip_Admin {
+            get {
+                return ResourceManager.GetString("Tip_Admin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alert when the price goes above or below the target.
+        /// </summary>
+        internal static string Tip_AlertDirection {
+            get {
+                return ResourceManager.GetString("Tip_AlertDirection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the alert.
+        /// </summary>
+        internal static string Tip_AlertSave {
+            get {
+                return ResourceManager.GetString("Tip_AlertSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The price that sets off the alert.
+        /// </summary>
+        internal static string Tip_AlertTarget {
+            get {
+                return ResourceManager.GetString("Tip_AlertTarget", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Go back to the login screen.
+        /// </summary>
+        internal static string Tip_BackToLogin {
+            get {
+                return ResourceManager.GetString("Tip_BackToLogin", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buy this many shares of the selected stock.
+        /// </summary>
+        internal static string Tip_Buy {
+            get {
+                return ResourceManager.GetString("Tip_Buy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close without saving.
+        /// </summary>
+        internal static string Tip_Cancel {
+            get {
+                return ResourceManager.GetString("Tip_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch to the next language.
+        /// </summary>
+        internal static string Tip_ChangeLanguage {
+            get {
+                return ResourceManager.GetString("Tip_ChangeLanguage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the new password.
+        /// </summary>
+        internal static string Tip_ChangePassword {
+            get {
+                return ResourceManager.GetString("Tip_ChangePassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the new username.
+        /// </summary>
+        internal static string Tip_ChangeUsername {
+            get {
+                return ResourceManager.GetString("Tip_ChangeUsername", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type the same password again.
+        /// </summary>
+        internal static string Tip_ConfirmPassword {
+            get {
+                return ResourceManager.GetString("Tip_ConfirmPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create the account with this information.
+        /// </summary>
+        internal static string Tip_CreateAccount {
+            get {
+                return ResourceManager.GetString("Tip_CreateAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Make a new Punk-Stocks account.
+        /// </summary>
+        internal static string Tip_CreateLink {
+            get {
+                return ResourceManager.GetString("Tip_CreateLink", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your password right now.
+        /// </summary>
+        internal static string Tip_CurrentPassword {
+            get {
+                return ResourceManager.GetString("Tip_CurrentPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your cash, net worth, daily change and recent trades.
+        /// </summary>
+        internal static string Tip_Dashboard {
+            get {
+                return ResourceManager.GetString("Tip_Dashboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the selected user and all their data.
+        /// </summary>
+        internal static string Tip_DeleteUser {
+            get {
+                return ResourceManager.GetString("Tip_DeleteUser", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Change the selected stock. You can also double-click a row.
+        /// </summary>
+        internal static string Tip_EditStock {
+            get {
+                return ResourceManager.GetString("Tip_EditStock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Close Punk-Stocks.
+        /// </summary>
+        internal static string Tip_Exit {
+            get {
+                return ResourceManager.GetString("Tip_Exit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the rows shown, with your filters, as a CSV file you can open in Excel.
+        /// </summary>
+        internal static string Tip_ExportHistory {
+            get {
+                return ResourceManager.GetString("Tip_ExportHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save this report as a CSV file you can open in Excel.
+        /// </summary>
+        internal static string Tip_ExportReport {
+            get {
+                return ResourceManager.GetString("Tip_ExportReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Build the report from your current data.
+        /// </summary>
+        internal static string Tip_Generate {
+            get {
+                return ResourceManager.GetString("Tip_Generate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Definitions of stock market terms.
+        /// </summary>
+        internal static string Tip_Glossary {
+            get {
+                return ResourceManager.GetString("Tip_Glossary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search the terms and their definitions.
+        /// </summary>
+        internal static string Tip_GlossarySearch {
+            get {
+                return ResourceManager.GetString("Tip_GlossarySearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick a term to read its definition.
+        /// </summary>
+        internal static string Tip_GlossaryTerms {
+            get {
+                return ResourceManager.GetString("Tip_GlossaryTerms", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every trade and dividend, with filters.
+        /// </summary>
+        internal static string Tip_History {
+            get {
+                return ResourceManager.GetString("Tip_History", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check to hide rows before this date.
+        /// </summary>
+        internal static string Tip_HistoryFrom {
+            get {
+                return ResourceManager.GetString("Tip_HistoryFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show only rows whose symbol contains this text.
+        /// </summary>
+        internal static string Tip_HistorySearch {
+            get {
+                return ResourceManager.GetString("Tip_HistorySearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Check to hide rows after this date.
+        /// </summary>
+        internal static string Tip_HistoryTo {
+            get {
+                return ResourceManager.GetString("Tip_HistoryTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show only buys, sells or dividends.
+        /// </summary>
+        internal static string Tip_HistoryType {
+            get {
+                return ResourceManager.GetString("Tip_HistoryType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The stocks you own and how they are doing.
+        /// </summary>
+        internal static string Tip_Holdings {
+            get {
+                return ResourceManager.GetString("Tip_Holdings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The app&apos;s language, and how dates and numbers are shown.
+        /// </summary>
+        internal static string Tip_Language {
+            get {
+                return ResourceManager.GetString("Tip_Language", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Log in with this username and password.
+        /// </summary>
+        internal static string Tip_LoginButton {
+            get {
+                return ResourceManager.GetString("Tip_LoginButton", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The password of your account.
+        /// </summary>
+        internal static string Tip_LoginPassword {
+            get {
+                return ResourceManager.GetString("Tip_LoginPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The username of your Punk-Stocks account.
+        /// </summary>
+        internal static string Tip_LoginUsername {
+            get {
+                return ResourceManager.GetString("Tip_LoginUsername", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse stocks and buy or sell shares.
+        /// </summary>
+        internal static string Tip_Market {
+            get {
+                return ResourceManager.GetString("Tip_Market", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Search by symbol or company name.
+        /// </summary>
+        internal static string Tip_MarketSearch {
+            get {
+                return ResourceManager.GetString("Tip_MarketSearch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show only the stocks of one sector.
+        /// </summary>
+        internal static string Tip_MarketSector {
+            get {
+                return ResourceManager.GetString("Tip_MarketSector", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to At least 8 characters, with an uppercase letter, a lowercase letter and a number.
+        /// </summary>
+        internal static string Tip_PasswordRules {
+            get {
+                return ResourceManager.GetString("Tip_PasswordRules", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How many shares to buy or sell.
+        /// </summary>
+        internal static string Tip_Quantity {
+            get {
+                return ResourceManager.GetString("Tip_Quantity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the selected price alert.
+        /// </summary>
+        internal static string Tip_RemoveAlert {
+            get {
+                return ResourceManager.GetString("Tip_RemoveAlert", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop following the selected stock.
+        /// </summary>
+        internal static string Tip_RemoveWatch {
+            get {
+                return ResourceManager.GetString("Tip_RemoveWatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Portfolio, sector, profit and monthly reports.
+        /// </summary>
+        internal static string Tip_Reports {
+            get {
+                return ResourceManager.GetString("Tip_Reports", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Which report to build.
+        /// </summary>
+        internal static string Tip_ReportType {
+            get {
+                return ResourceManager.GetString("Tip_ReportType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete the selected user&apos;s trades, holdings, watchlist and alerts, and give back their starting cash.
+        /// </summary>
+        internal static string Tip_ResetAccount {
+            get {
+                return ResourceManager.GetString("Tip_ResetAccount", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sell this many shares of the selected stock.
+        /// </summary>
+        internal static string Tip_Sell {
+            get {
+                return ResourceManager.GetString("Tip_Sell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language, theme, username and password.
+        /// </summary>
+        internal static string Tip_Settings {
+            get {
+                return ResourceManager.GetString("Tip_Settings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How fast prices move while the app is open. Goes back to Normal when the app restarts.
+        /// </summary>
+        internal static string Tip_Speed {
+            get {
+                return ResourceManager.GetString("Tip_Speed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The virtual cash you start with, from 1000 to 300000.
+        /// </summary>
+        internal static string Tip_StartingCash {
+            get {
+                return ResourceManager.GetString("Tip_StartingCash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The full company name.
+        /// </summary>
+        internal static string Tip_StockCompany {
+            get {
+                return ResourceManager.GetString("Tip_StockCompany", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to What the company does, shown on the Market page.
+        /// </summary>
+        internal static string Tip_StockDescription {
+            get {
+                return ResourceManager.GetString("Tip_StockDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Yearly dividend as a percent of the price. 0 means no dividend.
+        /// </summary>
+        internal static string Tip_StockDividend {
+            get {
+                return ResourceManager.GetString("Tip_StockDividend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The current share price. Changing it moves the price right away.
+        /// </summary>
+        internal static string Tip_StockPrice {
+            get {
+                return ResourceManager.GetString("Tip_StockPrice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the stock.
+        /// </summary>
+        internal static string Tip_StockSave {
+            get {
+                return ResourceManager.GetString("Tip_StockSave", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pick a sector or type a new one.
+        /// </summary>
+        internal static string Tip_StockSector {
+            get {
+                return ResourceManager.GetString("Tip_StockSector", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Short code of up to 10 letters and numbers, like NEON.
+        /// </summary>
+        internal static string Tip_StockSymbol {
+            get {
+                return ResourceManager.GetString("Tip_StockSymbol", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How much the price moves in a simulated day. Most stocks are between 1.5 and 5.
+        /// </summary>
+        internal static string Tip_StockVolatility {
+            get {
+                return ResourceManager.GetString("Tip_StockVolatility", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Light or dark colors.
+        /// </summary>
+        internal static string Tip_Theme {
+            get {
+                return ResourceManager.GetString("Tip_Theme", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Make a random news event happen on the next price update.
+        /// </summary>
+        internal static string Tip_TriggerEvent {
+            get {
+                return ResourceManager.GetString("Tip_TriggerEvent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 4 to 50 characters.
+        /// </summary>
+        internal static string Tip_UsernameRules {
+            get {
+                return ResourceManager.GetString("Tip_UsernameRules", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Follow the selected stock on the Watchlist page.
+        /// </summary>
+        internal static string Tip_Watch {
+            get {
+                return ResourceManager.GetString("Tip_Watch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stocks you follow and your price alerts.
+        /// </summary>
+        internal static string Tip_Watchlist {
+            get {
+                return ResourceManager.GetString("Tip_Watchlist", resourceCulture);
             }
         }
         
@@ -1224,11 +2711,29 @@ namespace Punk_Stocks.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Price alerts.
+        /// </summary>
+        internal static string Watchlist_Alerts {
+            get {
+                return ResourceManager.GetString("Watchlist_Alerts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Remove.
         /// </summary>
         internal static string Watchlist_Remove {
             get {
                 return ResourceManager.GetString("Watchlist_Remove", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove alert.
+        /// </summary>
+        internal static string Watchlist_RemoveAlert {
+            get {
+                return ResourceManager.GetString("Watchlist_RemoveAlert", resourceCulture);
             }
         }
     }
