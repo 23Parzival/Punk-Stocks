@@ -16,6 +16,17 @@ namespace Punk_Stocks
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            try
+            {
+                Services.DatabaseInitializer.Initialize();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(Services.LanguageManager.Get("Login_SeedError") + "\n" + ex.Message, Services.LanguageManager.Get("Error_Title"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             Application.Run(new Forms.LoginForm());
         }
     }

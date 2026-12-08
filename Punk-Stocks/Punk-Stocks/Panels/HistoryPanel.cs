@@ -79,6 +79,10 @@ namespace Punk_Stocks.Panels
                 return;
             }
 
+            //the window can be closed (log out) while the data is loading
+            if (IsDisposed)
+                return;
+
             //trades and dividends in one list, newest first
             var trades = transactions.Select(t => new HistoryRow
             {

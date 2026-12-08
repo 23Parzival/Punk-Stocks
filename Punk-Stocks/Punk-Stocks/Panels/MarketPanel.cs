@@ -79,6 +79,10 @@ namespace Punk_Stocks.Panels
                 return;
             }
 
+            //the window can be closed (log out) while the data is loading
+            if (IsDisposed)
+                return;
+
             sectors = stocks.Select(s => s.Sector).Distinct().OrderBy(s => s).ToList();
             FillSectors();
             BindGrid();

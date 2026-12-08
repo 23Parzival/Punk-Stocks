@@ -73,6 +73,10 @@ namespace Punk_Stocks.Panels
                 return;
             }
 
+            //the window can be closed (log out) while the data is loading
+            if (IsDisposed)
+                return;
+
             BindGrid(loaded);
             BindAlerts(loadedAlerts);
         }

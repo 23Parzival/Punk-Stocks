@@ -233,6 +233,7 @@
     <Compile Include="Services\MarketEventService.cs" />
     <Compile Include="Services\SessionManager.cs" />
     <Compile Include="Services\PortfolioService.cs" />
+    <Compile Include="Services\DatabaseInitializer.cs" />
     <Compile Include="Services\PriceSimulator.cs" />
     <Compile Include="Services\StockSeeder.cs" />
     <Compile Include="Services\ThemeManager.cs" />

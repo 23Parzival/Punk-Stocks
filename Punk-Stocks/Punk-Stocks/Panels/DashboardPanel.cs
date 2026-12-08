@@ -65,6 +65,10 @@ namespace Punk_Stocks.Panels
                 return;
             }
 
+            //the window can be closed (log out) while the data is loading
+            if (IsDisposed)
+                return;
+
             decimal holdingsValue = holdings.Sum(h => h.Quantity * h.Stock.CurrentPrice);
             decimal netWorth = user.CashBalance + holdingsValue;
             decimal profit = holdingsValue - holdings.Sum(h => h.Quantity * h.AvgCost);

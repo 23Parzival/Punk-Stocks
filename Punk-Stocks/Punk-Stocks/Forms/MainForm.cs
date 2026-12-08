@@ -208,6 +208,10 @@ namespace Punk_Stocks.Forms
                 simulating = false;
             }
 
+            //the window can be closed (log out) while catching up
+            if (IsDisposed)
+                return;
+
             priceTimer.Interval = (int)PriceSimulator.TickInterval.TotalMilliseconds;
             priceTimer.Start();
             ShowMarketEvents(events);
@@ -239,6 +243,9 @@ namespace Punk_Stocks.Forms
             {
                 simulating = false;
             }
+
+            if (IsDisposed)
+                return;
 
             //shown after simulating is false, so prices keep moving while the message is open
             ShowMarketEvents(events);
